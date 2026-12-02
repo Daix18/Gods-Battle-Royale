@@ -1,12 +1,12 @@
 #include <iostream>
 #include <vector>
-#include "Partida.h"
-#include "Dios.h"
-#include "Herramienta.h"
+#include "Game.h"
+#include "God.h"
+#include "Tool.h"
 using namespace std;
 
-vector<Dios> CreateListGods(int len, vector<GodData> godsData){
-	vector <Dios> gods;
+vector<God> CreateListGods(int len, vector<GodData> godsData){
+	vector <God> gods;
 
 	for (int i = 0; i < len; i++) {
 		GodData data = godsData[i];
@@ -51,10 +51,10 @@ int main()
 
 	//PassiveEffects passive1("Rabia", Attack, 10);
 	//PassiveEffects passive2("Duro como la piedra", Defense, 50);
-	//Herramienta tool1("Lanza",passive1, 0, 10);
-	//Herramienta tool2("Piedra", passive2, 15, 0);
-	//Dios dios1("Malphite", 0, 20, 50, 120, 1.2, 2.0, 1.2, tool2);
-	//Dios dios2("Darius", 1, 50, 20, 100, 1.4, 1.1, 1.2, tool1);
+	//Tool tool1("Lanza",passive1, 0, 10);
+	//Tool tool2("Piedra", passive2, 15, 0);
+	//God dios1("Malphite", 0, 20, 50, 120, 1.2, 2.0, 1.2, tool2);
+	//God dios2("Darius", 1, 50, 20, 100, 1.4, 1.1, 1.2, tool1);
 	//cout << dios2.health << endl;
 	//dios1.attack(dios2);
 	//cout << dios2.health << endl;

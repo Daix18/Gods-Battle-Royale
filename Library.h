@@ -1,6 +1,6 @@
 #pragma once
 #include <iostream>
-#include "Herramienta.h"
+#include "Tool.h"
 using namespace std;
 
 struct GodData {
@@ -12,7 +12,7 @@ struct GodData {
 	int attackMultiplier;
 	int defenseMultiplier;
 	int healthMultiplier;
-	Herramienta tool;
+	Tool tool;
 };
 
 struct ToolData {

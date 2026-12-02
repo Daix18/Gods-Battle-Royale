@@ -1,6 +1,6 @@
-#include "Dios.h"
+#include "God.h"
 
-void Dios::recieveDamage(int damage)
+void God::recieveDamage(int damage)
 {
 	int effectiveDefense = (defense * defenseMultiplier) + this->tool.plusDefense;
 
@@ -19,7 +19,7 @@ void Dios::recieveDamage(int damage)
 	}
 }
 
-bool Dios::isAlive()
+bool God::isAlive()
 {
 	if (health > 0)
 	{
@@ -28,14 +28,14 @@ bool Dios::isAlive()
 	return false;
 }
 
-void Dios::attack(Dios& objective)
+void God::attack(God& objective)
 {
 	int effectiveDamage = (damage * attackMultiplier) + this->tool.plusAttack;
 
 	objective.recieveDamage(effectiveDamage);
 }
 
-void Dios::setTool(const Herramienta& herramienta)
+void God::setTool(const Tool& herramienta)
 {
 	this->tool = herramienta;
 }

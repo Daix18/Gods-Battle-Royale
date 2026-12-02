@@ -1,11 +1,11 @@
 #pragma once
 #include <iostream>
-#include "Herramienta.h"
+#include "Tool.h"
 #include <vector>
 
 using namespace std;
 
-class Dios
+class God
 {
 	private:
 		int id;
@@ -17,12 +17,12 @@ class Dios
 		float attackMultiplier;
 		float defenseMultiplier;
 		float healthMultiplier;
-		Herramienta tool;
-		vector<Herramienta> tools;
+		Tool tool;
+		vector<Tool> tools;
 
-		Dios(string name,int id,int damage, int defense, int health, 
+		God(string name,int id,int damage, int defense, int health, 
 			float attackMultiplier, float defenseMultiplier, 
-			float healthMultiplier,Herramienta tool) : tool(tool) {
+			float healthMultiplier,Tool tool) : tool(tool) {
 			this->name = name;
 			this->id = id;
 			this->damage = damage;
@@ -34,6 +34,6 @@ class Dios
 	}
 		void recieveDamage(int damage);
 		bool isAlive();
-		void attack(Dios& objective);
-		void setTool(const Herramienta& herramienta);
+		void attack(God& objective);
+		void setTool(const Tool& herramienta);
 };
