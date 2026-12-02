@@ -17,7 +17,5 @@ public:
 	
 	void addPassive(PassiveEffects e);
 
-
-
 };
 
