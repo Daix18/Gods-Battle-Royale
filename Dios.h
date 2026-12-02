@@ -7,27 +7,33 @@ using namespace std;
 
 class Dios
 {
+	private:
+		int id;
 	public:
 		string name;
-		int attack;
+		int damage;
 		int defense;
 		int health;
-		int attackMultiplier;
-		int defenseMultiplier;
-		int healthMultiplier;
+		float attackMultiplier;
+		float defenseMultiplier;
+		float healthMultiplier;
 		Herramienta tool;
 		vector<Herramienta> tools;
 
-		Dios(string name,int attack, int defense, int health, 
-			int attackMultiplier, int defenseMultiplier, 
-			int healthMultiplier,Herramienta tool) {
+		Dios(string name,int id,int damage, int defense, int health, 
+			float attackMultiplier, float defenseMultiplier, 
+			float healthMultiplier,Herramienta tool) : tool(tool) {
 			this->name = name;
-			this->attack = attack;
+			this->id = id;
+			this->damage = damage;
 			this->defense = defense;
 			this->health = health;
 			this->attackMultiplier = attackMultiplier;
 			this->defenseMultiplier = defenseMultiplier;
 			this->healthMultiplier = healthMultiplier;
-			this->tool = tool;
 	}
+		void recieveDamage(int damage);
+		bool isAlive();
+		void attack(Dios& objective);
+		void setTool(const Herramienta& herramienta);
 };
