@@ -6,9 +6,13 @@ using namespace std;
 
 class Game
 {
-private:
+protected:
+	int compareRPS(int choice1, int choice2);
+	void resolveRPS(God* player1, God* player2, int resultRPS);
+	void showAction(God* player, int action);
 
 public:
-	Game(void);
+	Game(void) {};
 	God* playRound(God* player, God* opponent);
+	God* simRound(God* god1, God* god2);
 };

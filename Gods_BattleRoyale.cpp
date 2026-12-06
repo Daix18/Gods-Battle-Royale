@@ -81,25 +81,26 @@ vector<Tool> CreateListTools(
 
 int main()
 {
-	//int lenListGods = 6;
+	Game game = Game();
+	int lenListGods = 6;
 
-	//vector<PassiveEffects> passiveEffectsData = {
-	//	{ 1, "Aura mistica", PassiveType::Invisible, 40 },
-	//	{ 2, "Defensa divina", PassiveType::Defense, 20 },
-	//	{ 3, "Ataque divino", PassiveType::Attack, 30 }
-	//};
+	vector<PassiveEffects> passiveEffectsData = {
+		{ 1, "Aura mistica", PassiveType::Invisible, 40 },
+		{ 2, "Defensa divina", PassiveType::Defense, 20 },
+		{ 3, "Ataque divino", PassiveType::Attack, 30 }
+	};
 
-	//vector<ToolData> toolData = {
-	//	{ 1, "Hammer", 1, 10, 20 },
-	//	{ 2, "Trident", 2, 20, 10 },
-	//	{ 3, "Sword", 3, 0, 30 }
-	//};
+	vector<ToolData> toolData = {
+		{ 1, "Hammer", 1, 10, 20 },
+		{ 2, "Trident", 2, 20, 10 },
+		{ 3, "Sword", 3, 0, 30 }
+	};
 
-	//vector<GodData> godsData = {
-	//	{ "Zeus", 1, 80, 40, 100, 2, 1, 2, 1 },
-	//	{ "Poseidon", 2, 60, 70, 120, 1, 2, 3, 2 },
-	//	{ "Hades", 3, 90, 50, 90, 3, 1, 2, 3 }
-	//};
+	vector<GodData> godsData = {
+		{ "Zeus", 1, 80, 40, 100, 2, 1, 2, 1 },
+		{ "Poseidon", 2, 60, 70, 120, 1, 2, 3, 2 },
+		{ "Hades", 3, 90, 50, 90, 3, 1, 2, 3 }
+	};
 
 	vector<Tool> tools = CreateListTools(
 		toolData,
@@ -132,6 +133,7 @@ int main()
 	//cout << dios2.health << endl;
 	cout << "Luchas contra: " + dios2.getName() << endl;
 	cout << "Vida Enemigo: " + dios2.getHealth() << endl;
+	game.playRound(userGod, &dios2);
 	while (dios2.isAlive())
 	{
 		cout << "Has atacado al enemigo" << endl;
