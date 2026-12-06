@@ -1,32 +1,83 @@
 #include <iostream>
 #include <vector>
+#include <string>
 #include "Game.h"
 #include "God.h"
 #include "Tool.h"
 #include "Library.h"
 using namespace std;
 
-vector<God> CreateListGods(int len, vector<GodData> godsData){
-	vector <God> gods;
 
-	for (int i = 0; i < len; i++) {
-		GodData data = godsData[i];
+vector<God> CreateListGods(
+	const vector<GodData>& godsData,
+	const vector<Tool>& tools)
+{
+	vector<God> gods;
 
-		gods.emplace_back(
-			data.name,
-			data.id,
-			data.attack,
-			data.defense,
-			data.health,
-			data.attackMultiplier,
-			data.defenseMultiplier,
-			data.healthMultiplier,
-			data.tool
-		);
+	for (const GodData& data : godsData) {
+
+		for (const Tool& tool : tools) {
+
+			if (data.toolId == tool.id) {
+				gods.emplace_back(
+					data.name,
+					data.id,
+					data.attack,
+					data.defense,
+					data.health,
+					data.attackMultiplier,
+					data.defenseMultiplier,
+					data.healthMultiplier,
+					tool
+				);
+
+				break;
+			}
+		}
 	}
 
 	return gods;
 }
+
+
+God* ChooseUserGod(int id, vector<God>& gods) {
+	for (God& god : gods) {
+		if (god.getId() == id) {
+			return &god;
+		}
+	}
+	return nullptr;
+}
+
+
+vector<Tool> CreateListTools(
+	const vector<ToolData>& toolsData,
+	const vector<PassiveEffects>& passiveEffectsData)
+{
+	vector<Tool> tools;
+
+	for (const ToolData& data : toolsData) {
+
+		for (const PassiveEffects& passive : passiveEffectsData) {
+
+			if (data.passiveId == passive.id) {
+
+				tools.emplace_back(
+					data.id,
+					data.name,
+					passive,
+					data.plusDefense,
+					data.plusAttack
+				);
+
+				break;
+			}
+		}
+	}
+
+	return tools;
+}
+
 
 int main()
 {
@@ -50,18 +101,41 @@ int main()
 	//	{ "Hades", 3, 90, 50, 90, 3, 1, 2, 3 }
 	//};
 
-	PassiveEffects passive1(1, "Rabia", Attack, 10);
-	PassiveEffects passive2(2, "Duro como la piedra", Defense, 50);
-	Tool tool1("Lanza",passive1, 0, 10);
-	Tool tool2("Piedra", passive2, 15, 0);
-	God dios1("Malphite", 0, 20, 50, 120, 1.2, 2.0, 1.2, tool2);
-	God dios2("Darius", 1, 50, 20, 100, 1.4, 1.1, 1.2, tool1);
-	cout << dios2.health << endl;
-	dios1.attack(dios2);
-	cout << dios2.health << endl;
+	vector<Tool> tools = CreateListTools(
+		toolData,
+		passiveEffectsData
+	);
+
+	vector<God> ListOfGods = CreateListGods(
+		godsData,
+		tools
+	);
+	int usuarioid;
+
+	cout << "Hola" << endl;
+	cout << "Elige tu personaje:" << endl;
+	cin >> usuarioid;
+
+	God* userGod = ChooseUserGod(usuarioid, ListOfGods);
+
+	cout << "Has elegido:" + userGod->getName() << endl;
+
+
+
+	//PassiveEffects passive1("Rabia", Attack, 10);
+	//PassiveEffects passive2("Duro como la piedra", Defense, 50);
+	//Tool tool1("Lanza",passive1, 0, 10);
+	//Tool tool2("Piedra", passive2, 15, 0);
+	//God dios1("Malphite", 0, 20, 50, 120, 1.2, 2.0, 1.2, tool2);
+	//God dios2("Darius", 1, 50, 20, 100, 1.4, 1.1, 1.2, tool1);
+	God dios2("Darius", 4, 50, 20, 100, 1.4, 1.1, 1.2, tools[0]);
+	//cout << dios2.health << endl;
+	cout << "Luchas contra: " + dios2.getName() << endl;
+	cout << "Vida Enemigo: " + dios2.getHealth() << endl;
 	while (dios2.isAlive())
 	{
-		dios1.attack(dios2);
-		cout << dios2.health << endl;
+		cout << "Has atacado al enemigo" << endl;
+		userGod->attack(dios2);
+		cout << "Vida Enemigo: " + dios2.getHealth() << endl;
 	}
 }

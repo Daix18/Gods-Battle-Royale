@@ -9,16 +9,17 @@ class God
 {
 	private:
 		int id;
-	public:
-		string name;
+		int health;
 		int damage;
 		int defense;
-		int health;
 		float attackMultiplier;
 		float defenseMultiplier;
 		float healthMultiplier;
+	protected: 
+		string name;
 		Tool tool;
 		vector<Tool> tools;
+	public:
 
 		God(string name,int id,int damage, int defense, int health, 
 			float attackMultiplier, float defenseMultiplier, 
@@ -32,8 +33,14 @@ class God
 			this->defenseMultiplier = defenseMultiplier;
 			this->healthMultiplier = healthMultiplier;
 	}
-		void recieveDamage(int damage);
-		bool isAlive();
+		void receiveDamage(int damagereceived);
+		bool isAlive() const;
 		void attack(God& objective);
-		void setTool(const Tool& herramienta);
+		void setTool(const Tool& tool);
+		void pickUpTool(const Tool& tool);
+		void swapTool(int numTool);
+		void showInfo() const;
+		int getId();
+		string getName();
+		int getHealth();
 };

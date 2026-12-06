@@ -1,10 +1,12 @@
 #include "God.h"
 
-void God::recieveDamage(int damage)
+using namespace std;
+
+void God::receiveDamage(int damagereceived)
 {
 	int effectiveDefense = (defense * defenseMultiplier) + this->tool.plusDefense;
 
-	int realDamage = damage - effectiveDefense;
+	int realDamage = damagereceived - effectiveDefense;
 
 	if (realDamage < 1)
 	{
@@ -19,7 +21,7 @@ void God::recieveDamage(int damage)
 	}
 }
 
-bool God::isAlive()
+bool God::isAlive() const
 {
 	if (health > 0)
 	{
@@ -32,10 +34,51 @@ void God::attack(God& objective)
 {
 	int effectiveDamage = (damage * attackMultiplier) + this->tool.plusAttack;
 
-	objective.recieveDamage(effectiveDamage);
+	objective.receiveDamage(effectiveDamage);
 }
 
-void God::setTool(const Tool& herramienta)
+void God::setTool(const Tool& tool)
 {
-	this->tool = herramienta;
+	this->tool = tool;
+}
+
+void God::pickUpTool(const Tool& tool)
+{
+	this->tools.push_back(tool);
+}
+
+void God::swapTool(int numTool)
+{
+
+	if (numTool >= 0 && numTool < this->tools.size())
+	{
+		Tool temporalTool = this->tool;
+		this->setTool(tools[numTool]);
+		this->tools[numTool] = temporalTool;
+	}
+}
+
+void God::showInfo() const
+{
+	cout << "Name: " << this->name << endl;
+	cout << "Damage: " << this->damage << endl;
+	cout << "Defense: " << this->defense << endl;
+	cout << "Health: " << this->health << endl;
+	cout << "Current tool: " << this->tool.name << endl;
+	cout << "Inventory: " << this->tools.size() << endl;
+}
+
+int God::getId()
+{
+	return this->id;
+}
+
+string God::getName()
+{
+	return this->name;
+}
+
+int God::getHealth()
+{
+	return this->health;
 }

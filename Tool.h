@@ -4,11 +4,13 @@
 class Tool
 {
 public:
+	int id;
 	string name;
 	PassiveEffects e;
 	int plusDefense;
 	int plusAttack;
-	Tool(string name, PassiveEffects e, int plusDefense, int plusAttack){
+	Tool(int id, string name, PassiveEffects e, int plusDefense, int plusAttack){
+		this->id = id;
 		this->name = name;
 		this->e = e;
 		this->plusDefense = plusDefense;
