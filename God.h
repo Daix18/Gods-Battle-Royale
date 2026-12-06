@@ -32,8 +32,11 @@ class God
 			this->defenseMultiplier = defenseMultiplier;
 			this->healthMultiplier = healthMultiplier;
 	}
-		void recieveDamage(int damage);
+		void recieveDamage(int damagereceived);
 		bool isAlive();
 		void attack(God& objective);
-		void setTool(const Tool& herramienta);
+		void setTool(const Tool& tool);
+		void pickUpTool(const Tool& tool);
+		void swapTool(int numTool);
+		void showInfo() const;
 };
