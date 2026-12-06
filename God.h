@@ -41,4 +41,6 @@ class God
 		void swapTool(int numTool);
 		void showInfo() const;
 		int getId();
+		string getName();
+		int getHealth();
 };

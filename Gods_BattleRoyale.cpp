@@ -118,7 +118,7 @@ int main()
 
 	God* userGod = ChooseUserGod(usuarioid, ListOfGods);
 
-	cout << "Has elegido:" + userGod->name << endl;
+	cout << "Has elegido:" + userGod->getName() << endl;
 
 
 
@@ -130,12 +130,12 @@ int main()
 	//God dios2("Darius", 1, 50, 20, 100, 1.4, 1.1, 1.2, tool1);
 	God dios2("Darius", 4, 50, 20, 100, 1.4, 1.1, 1.2, tools[0]);
 	//cout << dios2.health << endl;
-	cout << "Luchas contra: " + dios2.name << endl;	
-	cout << "Vida Enemigo: " + dios2.health << endl;
+	cout << "Luchas contra: " + dios2.getName() << endl;	
+	cout << "Vida Enemigo: " + dios2.getHealth() << endl;
 	while (dios2.isAlive())
 	{
 		cout << "Has atacado al enemigo" << endl;
 		userGod->attack(dios2);
-		cout << "Vida Enemigo: " + dios2.health << endl;
+		cout << "Vida Enemigo: " + dios2.getHealth() << endl;
 	}
 }

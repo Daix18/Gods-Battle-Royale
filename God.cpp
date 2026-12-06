@@ -72,3 +72,13 @@ int God::getId()
 {
 	return this->id;
 }
+
+string God::getName()
+{
+	return this->name;
+}
+
+int God::getHealth()
+{
+	return this->health;
+}
