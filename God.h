@@ -40,4 +40,5 @@ class God
 		void pickUpTool(const Tool& tool);
 		void swapTool(int numTool);
 		void showInfo() const;
+		int getId();
 };

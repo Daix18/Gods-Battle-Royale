@@ -67,3 +67,8 @@ void God::showInfo() const
 	cout << "Current tool: " << this->tool.name << endl;
 	cout << "Inventory: " << this->tools.size() << endl;
 }
+
+int God::getId()
+{
+	return this->id;
+}

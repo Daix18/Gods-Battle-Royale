@@ -1,6 +1,6 @@
 #pragma once
 #include <iostream>
-#include "Tool.h"
+#include <string>
 using namespace std;
 
 struct GodData {
@@ -9,16 +9,16 @@ struct GodData {
 	int attack;
 	int defense;
 	int health;
-	int attackMultiplier;
-	int defenseMultiplier;
-	int healthMultiplier;
-	Tool tool;
+	float attackMultiplier;
+	float defenseMultiplier;
+	float healthMultiplier;
+	int toolId;
 };
 
 struct ToolData {
 	int id;
 	string name;
-	PassiveEffects e;
+	int passiveId;
 	int plusDefense;
 	int plusAttack;
 };
