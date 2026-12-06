@@ -9,16 +9,17 @@ class Dios
 {
 	private:
 		int id;
-	public:
-		string name;
+		int health;
 		int damage;
 		int defense;
-		int health;
 		float attackMultiplier;
 		float defenseMultiplier;
 		float healthMultiplier;
+	protected: 
+		string name;
 		Herramienta tool;
 		vector<Herramienta> tools;
+	public:
 
 		Dios(string name,int id,int damage, int defense, int health, 
 			float attackMultiplier, float defenseMultiplier, 
@@ -32,8 +33,8 @@ class Dios
 			this->defenseMultiplier = defenseMultiplier;
 			this->healthMultiplier = healthMultiplier;
 	}
-		void recieveDamage(int damagereceived);
-		bool isAlive();
+		void receiveDamage(int damagereceived);
+		bool isAlive() const;
 		void attack(Dios& objective);
 		void setTool(const Herramienta& tool);
 		void pickUpTool(const Herramienta& tool);

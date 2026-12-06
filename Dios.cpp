@@ -2,7 +2,7 @@
 
 using namespace std;
 
-void Dios::recieveDamage(int damagereceived)
+void Dios::receiveDamage(int damagereceived)
 {
 	int effectiveDefense = (defense * defenseMultiplier) + this->tool.plusDefense;
 
@@ -21,7 +21,7 @@ void Dios::recieveDamage(int damagereceived)
 	}
 }
 
-bool Dios::isAlive()
+bool Dios::isAlive() const
 {
 	if (health > 0)
 	{
@@ -34,7 +34,7 @@ void Dios::attack(Dios& objective)
 {
 	int effectiveDamage = (damage * attackMultiplier) + this->tool.plusAttack;
 
-	objective.recieveDamage(effectiveDamage);
+	objective.receiveDamage(effectiveDamage);
 }
 
 void Dios::setTool(const Herramienta& tool)
