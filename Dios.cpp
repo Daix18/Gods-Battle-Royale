@@ -1,10 +1,12 @@
 #include "Dios.h"
 
-void Dios::recieveDamage(int damage)
+using namespace std;
+
+void Dios::recieveDamage(int damagereceived)
 {
 	int effectiveDefense = (defense * defenseMultiplier) + this->tool.plusDefense;
 
-	int realDamage = damage - effectiveDefense;
+	int realDamage = damagereceived - effectiveDefense;
 
 	if (realDamage < 1)
 	{
@@ -35,7 +37,33 @@ void Dios::attack(Dios& objective)
 	objective.recieveDamage(effectiveDamage);
 }
 
-void Dios::setTool(const Herramienta& herramienta)
+void Dios::setTool(const Herramienta& tool)
 {
-	this->tool = herramienta;
+	this->tool = tool;
+}
+
+void Dios::pickUpTool(const Herramienta& tool)
+{
+	this->tools.push_back(tool);
+}
+
+void Dios::swapTool(int numTool)
+{
+
+	if (numTool >= 0 && numTool < this->tools.size())
+	{
+		Herramienta temporalTool = this->tool;
+		this->setTool(tools[numTool]);
+		this->tools[numTool] = temporalTool;
+	}
+}
+
+void Dios::showInfo() const
+{
+	cout << "Name: " << this->name << endl;
+	cout << "Damage: " << this->damage << endl;
+	cout << "Defense: " << this->defense << endl;
+	cout << "Health: " << this->health << endl;
+	cout << "Current tool: " << this->tool.name << endl;
+	cout << "Inventory: " << this->tools.size() << endl;
 }

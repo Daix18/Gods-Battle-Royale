@@ -14,6 +14,7 @@ int main()
 	//cout << dios2.health << endl;
 	//dios1.attack(dios2);
 	//cout << dios2.health << endl;
+	//dios1.showInfo();
 	//while (dios2.isAlive())
 	//{
 	//	dios1.attack(dios2);

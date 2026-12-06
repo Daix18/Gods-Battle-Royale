@@ -32,8 +32,11 @@ class Dios
 			this->defenseMultiplier = defenseMultiplier;
 			this->healthMultiplier = healthMultiplier;
 	}
-		void recieveDamage(int damage);
+		void recieveDamage(int damagereceived);
 		bool isAlive();
 		void attack(Dios& objective);
-		void setTool(const Herramienta& herramienta);
+		void setTool(const Herramienta& tool);
+		void pickUpTool(const Herramienta& tool);
+		void swapTool(int numTool);
+		void showInfo() const;
 };
