@@ -2,7 +2,7 @@
 
 using namespace std;
 
-void God::recieveDamage(int damagereceived)
+void God::receiveDamage(int damagereceived)
 {
 	int effectiveDefense = (defense * defenseMultiplier) + this->tool.plusDefense;
 
@@ -21,7 +21,7 @@ void God::recieveDamage(int damagereceived)
 	}
 }
 
-bool God::isAlive()
+bool God::isAlive() const
 {
 	if (health > 0)
 	{
@@ -34,7 +34,7 @@ void God::attack(God& objective)
 {
 	int effectiveDamage = (damage * attackMultiplier) + this->tool.plusAttack;
 
-	objective.recieveDamage(effectiveDamage);
+	objective.receiveDamage(effectiveDamage);
 }
 
 void God::setTool(const Tool& tool)
