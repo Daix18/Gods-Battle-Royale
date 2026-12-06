@@ -2,13 +2,12 @@
 #include <iostream>
 #include <vector>
 #include "Library.h"
-#include "Dios.h"
+#include "God.h"
 using namespace std;
 
-class Partida
+class Game
 {
 public:
-	Partida();
-	Dios* playRound(Dios* player, Dios* opponent);
+	Game(void);
+	God* playRound(God* player, God* opponent);
 };
-

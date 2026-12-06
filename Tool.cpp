@@ -1,6 +1,6 @@
-#include "Herramienta.h"
+#include "Tool.h"
 
-void Herramienta::addPassive(PassiveEffects e)
+void Tool::addPassive(PassiveEffects e)
 {
 	if (e.type == Defense) {
 		plusDefense += e.value;

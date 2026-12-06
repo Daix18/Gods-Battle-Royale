@@ -1,10 +1,10 @@
-#include "Partida.h"
+#include "Game.h"
 
-Partida::Partida(void)
+Game::Game(void)
 {
 }
 
-Dios* Partida::playRound(Dios* player, Dios* opponent)
+God* Game::playRound(God* player, God* opponent)
 {
 	// TODO: Logica para una ronda de batalla entre el jugador y otro dios
 	return nullptr; // Placeholder return value
