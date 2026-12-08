@@ -5,6 +5,9 @@
 #include "God.h"
 #include "Tool.h"
 #include "Library.h"
+#include "InvisiblePassive.h"
+#include "AttackPassive.h"
+#include "DefensivePassive.h"
 using namespace std;
 
 
@@ -52,15 +55,15 @@ God* ChooseUserGod(int id, vector<God>& gods) {
 
 vector<Tool> CreateListTools(
 	const vector<ToolData>& toolsData,
-	const vector<PassiveEffects>& passiveEffectsData)
+	const vector<PassiveEffects*> passiveEffectsData)
 {
 	vector<Tool> tools;
 
 	for (const ToolData& data : toolsData) {
 
-		for (const PassiveEffects& passive : passiveEffectsData) {
+		for (const PassiveEffects* passive : passiveEffectsData) {
 
-			if (data.passiveId == passive.id) {
+			if (data.passiveId == passive->getId()) {
 
 				tools.emplace_back(
 					data.id,
@@ -83,10 +86,13 @@ int main()
 {
 	int lenListGods = 6;
 
-	vector<PassiveEffects> passiveEffectsData = {
-		{ 1, "Aura mistica", PassiveType::Invisible, 40 },
-		{ 2, "Defensa divina", PassiveType::Defense, 20 },
-		{ 3, "Ataque divino", PassiveType::Attack, 30 }
+	InvisiblePassive aura(1, "Aura mistica", 40);
+	DefensivePassive defensa(2, "Defensa divina", 20);
+	AttackPassive ataque(3, "Ataque divino", 30);
+
+
+	vector<PassiveEffects*> passiveEffectsData = {
+		&aura, &defensa,&ataque
 	};
 
 	vector<ToolData> toolData = {

@@ -22,16 +22,3 @@ struct ToolData {
 	int plusDefense;
 	int plusAttack;
 };
-
-enum PassiveType {
-	Defense,
-	Attack,
-	Invisible,
-};
-
-struct PassiveEffects {
-	int id;
-	string name;
-	PassiveType type;
-	int value;
-};
