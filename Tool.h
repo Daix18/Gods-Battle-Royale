@@ -1,15 +1,16 @@
 #pragma once
 #include "Library.h"
+#include "PassiveEffects.h"
 
 class Tool
 {
 public:
 	int id;
 	string name;
-	PassiveEffects e;
+	const PassiveEffects *e;
 	int plusDefense;
 	int plusAttack;
-	Tool(int id, string name, PassiveEffects e, int plusDefense, int plusAttack){
+	Tool(int id, string name, const PassiveEffects *e, int plusDefense, int plusAttack){
 		this->id = id;
 		this->name = name;
 		this->e = e;
@@ -17,7 +18,6 @@ public:
 		this->plusAttack = plusAttack;
 	}
 	
-	void addPassive(PassiveEffects e);
+	void addPassive(PassiveEffects *e);
 
 };
-

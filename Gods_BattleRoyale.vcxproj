@@ -139,13 +139,21 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AttackPassive.cpp" />
+    <ClCompile Include="DefensivePassive.cpp" />
     <ClCompile Include="God.cpp" />
     <ClCompile Include="Gods_BattleRoyale.cpp" />
+    <ClCompile Include="InvisiblePassive.cpp" />
+    <ClCompile Include="PassiceEffects.cpp" />
     <ClCompile Include="Tool.cpp" />
     <ClCompile Include="Game.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AttackPassive.h" />
+    <ClInclude Include="DefensivePassive.h" />
     <ClInclude Include="God.h" />
+    <ClInclude Include="InvisiblePassive.h" />
+    <ClInclude Include="PassiveEffects.h" />
     <ClInclude Include="Tool.h" />
     <ClInclude Include="Game.h" />
   </ItemGroup>
