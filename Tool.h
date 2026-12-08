@@ -17,13 +17,10 @@ public:
 		this->plusDefense = plusDefense;
 		this->plusAttack = plusAttack;
 	}
-	
-<<<<<<< Updated upstream
-	void addPassive(PassiveEffects *e);
-=======
+
 	void addPassive(PassiveEffects e);
 	int getId();
 };
->>>>>>> Stashed changes
+
 
 };

@@ -40,24 +40,7 @@ vector<God> CreateListGods(const vector<GodData>& godsData,	const vector<Tool>& 
 	return gods;
 }
 
-
-<<<<<<< Updated upstream
-God* ChooseUserGod(int id, vector<God>& gods) {
-	for (God& god : gods) {
-		if (god.getId() == id) {
-			return &god;
-		}
-	}
-	return nullptr;
-}
-
-
-vector<Tool> CreateListTools(
-	const vector<ToolData>& toolsData,
-	const vector<PassiveEffects*> passiveEffectsData)
-=======
-vector<Tool> CreateListTools(const vector<ToolData>& toolsData, const vector<PassiveEffects>& passiveEffectsData)
->>>>>>> Stashed changes
+vector<Tool> CreateListTools(const vector<ToolData>& toolsData, const vector<PassiveEffects*> passiveEffectsData)
 {
 	vector<Tool> tools;
 

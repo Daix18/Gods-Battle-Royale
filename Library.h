@@ -22,9 +22,6 @@ struct ToolData {
 	int passiveId;
 	int plusDefense;
 	int plusAttack;
-<<<<<<< Updated upstream
-};
-=======
 };
 
 enum PassiveType {
@@ -49,4 +46,3 @@ void EraseGodOfList(int id, vector<God*>& gods);
 Tool* FindToolById(int id, vector<Tool*>& tools);
 
 Tool* FindToolById(int id, vector<Tool>& tools);
->>>>>>> Stashed changes
