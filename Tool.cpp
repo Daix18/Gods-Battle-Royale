@@ -22,3 +22,8 @@ void Tool::addPassive(PassiveEffects *e)
 	//	//
 	//}
 }
+
+int Tool::getId()
+{
+	return this->id;
+}
