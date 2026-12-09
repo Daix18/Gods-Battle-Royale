@@ -1,7 +1,10 @@
 #pragma once
 #include <iostream>
 #include <string>
+#include <vector>
+
 #include "God.h"
+#include "Tool.h"
 using namespace std;
 
 struct GodData {
@@ -22,19 +25,6 @@ struct ToolData {
 	int passiveId;
 	int plusDefense;
 	int plusAttack;
-};
-
-enum PassiveType {
-	Defense,
-	Attack,
-	Invisible,
-};
-
-struct PassiveEffects {
-	int id;
-	string name;
-	PassiveType type;
-	int value;
 };
 
 God* FindGodById(int id, vector<God>& gods);

@@ -144,7 +144,8 @@
     <ClCompile Include="God.cpp" />
     <ClCompile Include="Gods_BattleRoyale.cpp" />
     <ClCompile Include="InvisiblePassive.cpp" />
-    <ClCompile Include="PassiceEffects.cpp" />
+    <ClCompile Include="Library.cpp" />
+    <ClCompile Include="PassiveEffects.cpp" />
     <ClCompile Include="Tool.cpp" />
     <ClCompile Include="Game.cpp" />
   </ItemGroup>
@@ -153,6 +154,7 @@
     <ClInclude Include="DefensivePassive.h" />
     <ClInclude Include="God.h" />
     <ClInclude Include="InvisiblePassive.h" />
+    <ClInclude Include="Library.h" />
     <ClInclude Include="PassiveEffects.h" />
     <ClInclude Include="Tool.h" />
     <ClInclude Include="Game.h" />

@@ -1,5 +1,5 @@
 #pragma once
-#include "Library.h"
+#include <string>
 #include "PassiveEffects.h"
 
 class Tool
@@ -18,9 +18,5 @@ public:
 		this->plusAttack = plusAttack;
 	}
 
-	void addPassive(PassiveEffects e);
 	int getId();
-};
-
-
 };
