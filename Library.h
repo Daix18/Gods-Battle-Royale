@@ -36,3 +36,7 @@ void EraseGodOfList(int id, vector<God*>& gods);
 Tool* FindToolById(int id, vector<Tool*>& tools);
 
 Tool* FindToolById(int id, vector<Tool>& tools);
+
+bool IsGodInList(God* god, vector<God*>& gods);
+
+void UpdateGodLists(God* winner, God* loser, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods);

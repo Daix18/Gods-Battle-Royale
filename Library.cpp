@@ -44,3 +44,35 @@ Tool* FindToolById(int id, vector<Tool>& tools)
     }
     return nullptr;
 }
+
+bool IsGodInList(God* god, vector<God*>& gods)
+{
+    for (God* current : gods)
+    {
+        if (current->getId() == god->getId())
+            return true;
+    }
+
+    return false;
+}
+
+void UpdateGodLists(God* winner, God* loser, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods)
+{
+    if (!IsGodInList(winner, winnerGods) &&
+        !IsGodInList(winner, loserGods))
+    {
+        winnerGods.push_back(winner);
+    }
+
+    if (IsGodInList(loser, loserGods))
+    {
+        EraseGodOfList(loser->getId(), loserGods);
+        EraseGodOfList(loser->getId(), winnerGods);
+        EraseGodOfList(loser->getId(), restGods);
+    }
+    else
+    {
+        EraseGodOfList(loser->getId(), winnerGods);
+        loserGods.push_back(loser);
+    }
+}
