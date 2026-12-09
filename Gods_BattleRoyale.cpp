@@ -101,7 +101,6 @@ God* SimulateRoundUser(Game& game, God* userGod, vector<God*>& restGods, vector<
 
 	God* loser = (winner == userGod) ? enemyGod : userGod;
 
-	// Actualizar listas
 	UpdateGodLists(winner, loser, restGods,	winnerGods,	loserGods);
 
 	return winner;
@@ -166,7 +165,7 @@ int main()
 
 	vector<God> ListOfGods = CreateListGods(godsData, ListOfTools, numPlayers);
 
-	cout << "Elige tu personaje:" << endl;
+	cout << "Elige tu personaje: ";
 	cin >> usuarioid;
 
 	God* userGod = FindGodById(usuarioid, ListOfGods);
@@ -182,20 +181,14 @@ int main()
 
 	userGod->setTool(*userTool);
 
+	vector<God*> allGodsAlive;
+	for (God& god : ListOfGods) allGodsAlive.push_back(&god);
 
-	//Creo un vector con el resto de gods sin el userGod
-	vector<God*> restGods;
-	for (God& god : ListOfGods) {
-		if (god.getId() != userGod->getId()) {
-			restGods.push_back(&god);
-		}
-	}
-
-	while (restGods.size() > 1)
+	while (ListOfGods.size() > 1)
 	{
-		SimulateRoundUser(game, userGod, restGods, winnerGods, loserGods);
+		SimulateRoundUser(game, userGod, allGodsAlive, winnerGods, loserGods);
 
-		if (!IsGodInList(userGod, restGods))
+		if (!IsGodInList(userGod, allGodsAlive))
 		{
 			cout << "GAME OVER" << endl;
 			break;
@@ -203,16 +196,16 @@ int main()
 
 		vector<God*> restGodsNPCs;
 
-		for (God* god : restGods)
+		for (God* god : allGodsAlive)
 		{
 			if (god != userGod)
 				restGodsNPCs.push_back(god);
 		}
 
 
-		SimulateRoundNPC(game, restGodsNPCs, restGods, winnerGods, loserGods);
+		SimulateRoundNPC(game, restGodsNPCs, allGodsAlive, winnerGods, loserGods);
 
-		if (restGods.size() == 1 && restGods[0] == userGod)
+		if (allGodsAlive.size() == 1 && allGodsAlive[0] == userGod)
 		{
 			cout << "¡HAS GANADO EL TORNEO!" << endl;
 			break;

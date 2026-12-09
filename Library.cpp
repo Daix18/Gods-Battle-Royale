@@ -8,11 +8,9 @@ God* FindGodById(int id, vector<God>& gods) {
     return nullptr;
 }
 
-
 God* FindGodById(int id, vector<God*>& gods) {
     for (God* god : gods) {
-        if (god->getId() == id)
-            return god;
+        if (god->getId() == id) return god;
     }
     return nullptr;
 }
@@ -30,8 +28,7 @@ void EraseGodOfList(int id, vector<God*>& gods) {
 Tool* FindToolById(int id, vector<Tool*>& tools)
 {
     for (Tool* tool : tools) {
-        if (tool->getId() == id)
-            return tool;
+        if (tool->getId() == id) return tool;
     }
     return nullptr;
 }
@@ -39,8 +36,7 @@ Tool* FindToolById(int id, vector<Tool*>& tools)
 Tool* FindToolById(int id, vector<Tool>& tools)
 {
     for (Tool& tool : tools) {
-        if (tool.getId() == id)
-            return &tool;
+        if (tool.getId() == id) return &tool;
     }
     return nullptr;
 }
@@ -49,8 +45,7 @@ bool IsGodInList(God* god, vector<God*>& gods)
 {
     for (God* current : gods)
     {
-        if (current->getId() == god->getId())
-            return true;
+        if (current->getId() == god->getId()) return true;
     }
 
     return false;
@@ -58,8 +53,7 @@ bool IsGodInList(God* god, vector<God*>& gods)
 
 void UpdateGodLists(God* winner, God* loser, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods)
 {
-    if (!IsGodInList(winner, winnerGods) &&
-        !IsGodInList(winner, loserGods))
+    if (!IsGodInList(winner, winnerGods) && !IsGodInList(winner, loserGods))
     {
         winnerGods.push_back(winner);
     }
