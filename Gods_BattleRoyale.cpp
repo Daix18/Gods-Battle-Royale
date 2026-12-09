@@ -184,7 +184,7 @@ int main()
 	vector<God*> allGodsAlive;
 	for (God& god : ListOfGods) allGodsAlive.push_back(&god);
 
-	while (ListOfGods.size() > 1)
+	while (allGodsAlive.size() > 1)
 	{
 		SimulateRoundUser(game, userGod, allGodsAlive, winnerGods, loserGods);
 
