@@ -10,7 +10,7 @@ protected:
 	int compareRPS(int choice1, int choice2);
 	void resolveRPS(God* player1, God* player2, int resultRPS);
 	void showAction(God* player, int action);
-	void playerChooseTool(God* player);
+	void chooseTool(God* player, bool isPlayer);
 
 public:
 	Game(void) {};

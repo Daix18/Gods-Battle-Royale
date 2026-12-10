@@ -85,5 +85,16 @@ int God::getHealth()
 
 int God::getNumberOfTools()
 {
-	return this->tools.size();
+	return this->tools.size() + 1;
+}
+
+vector<string> God::getToolNames()
+{
+	vector<string> toolNames;
+	toolNames.push_back(this->tool.name);
+	for (const Tool& tool : this->tools)
+	{
+		toolNames.push_back(tool.name);
+	}
+	return toolNames;
 }

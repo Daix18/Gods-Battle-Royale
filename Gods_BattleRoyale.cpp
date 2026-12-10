@@ -184,6 +184,10 @@ int main()
 	vector<God*> allGodsAlive;
 	for (God& god : ListOfGods) allGodsAlive.push_back(&god);
 
+	// TEST
+	Tool* testTool = FindToolById(3, ListOfTools);
+	userGod->pickUpTool(*testTool);
+	// END TEST
 	while (allGodsAlive.size() > 1)
 	{
 		SimulateRoundUser(game, userGod, allGodsAlive, winnerGods, loserGods);

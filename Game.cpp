@@ -8,6 +8,19 @@ using namespace std;
 
 const int DRAW_DMG = 50;
 
+int Game::compareRPS(int player1Choice, int player2Choice)
+{
+	if (player1Choice == player2Choice)
+	{
+		return 0; // Empate
+	}
+	if ((player1Choice == 1 && player2Choice == 3) || (player1Choice == 2 && player2Choice == 1) || (player1Choice == 3 && player2Choice == 2))
+	{
+		return 1; // Ganador: player 1
+	}
+	return -1; // Ganador: player 2
+}
+
 
 void Game::resolveRPS(God* player1, God* player2, int resultRPS)
 {
@@ -24,21 +37,6 @@ void Game::resolveRPS(God* player1, God* player2, int resultRPS)
 		player1->receiveDamage(DRAW_DMG);
 		player2->receiveDamage(DRAW_DMG);
 	}
-}
-
-
-
-int Game::compareRPS(int player1Choice, int player2Choice)
-{
-	if (player1Choice == player2Choice)
-	{
-		return 0; // Empate
-	}
-	if ((player1Choice == 1 && player2Choice == 3) || (player1Choice == 2 && player2Choice == 1) || (player1Choice == 3 && player2Choice == 2))
-	{
-		return 1; // Ganador: player 1
-	}
-	return -1; // Ganador: player 2
 }
 
 
@@ -59,17 +57,54 @@ void Game::showAction(God* player, int action)
 }
 
 
+void Game::chooseTool(God* god, bool isPlayer)
+{
+	int toolChoice = -1;
+	int numTools = god->getNumberOfTools();
+	vector<string> toolNames = god->getToolNames();
+
+	if (numTools > 1)
+	{
+		if (isPlayer) // Mostrar interfaz si el que elige es el jugador
+		{
+			cout << "Elige una herramienta para usar este turno:" << endl;
+			for (int i = 0; i < numTools; ++i)
+			{
+				cout << i + 1 << ". " << toolNames[i] << endl;
+			}
+			while (toolChoice < 1 || toolChoice > numTools)
+			{
+				cin >> toolChoice;
+			}
+		}
+		else // Eleccion random si es NPC
+		{
+			toolChoice = rand() % numTools + 1;
+		}
+
+		if (toolChoice != 1) // toolChoice = 1 es la herramienta actual, no se hace nada
+		{ 
+			god->swapTool(toolChoice - 2);
+		}
+	}
+
+
+}
+
+
 // Ejecuta una ronda entre jugador y NPC con interfaz
 God* Game::playRound(God* player, God* opponent)
 {
 	int playerInput = -1;
 	int enemyAction;
+	int enemyToolId;
 	
 	// PARA ENRIQUE
 	// AQUI SE INTRODUCE EL COMBATE ENTRE LOS DOS PERSONAJES
 	// PUEDES QUITAR EL PRIMER COUT PARA PONER TU INTERFAZ
 	// PERO QUIZA ES MEJOR PRINTEAR DESDE UNA FUNCION APARTE PARA MANTENER ESTA PARTE LEGIBLE
-	cout << "Jugador: " << player->getName() << " vs Oponente: " << opponent->getName() << "\n" << endl;
+	system("cls");
+	cout << "Combate entre " << player->getName() << "(Jugador) y " << opponent->getName() << "\n" << endl;
 	cout << "1. Empezar combate" << endl;
 	while (playerInput != 1)
 	{
@@ -80,6 +115,13 @@ God* Game::playRound(God* player, God* opponent)
 	// Loop de combate
 	while (player->isAlive() && opponent->isAlive())
 	{	
+		// Eleccion de herramienta
+		chooseTool(player, true);
+		chooseTool(opponent, false);
+
+		cout << "Herrameinta jugador: " << player->getToolNames()[0] << endl;
+		cout << "Herrameinta oponente: " << opponent->getToolNames()[0] << endl;
+
 		// Obtenemos acciones de jugador y enemigo
 		cout << "Elige tu accion:" << endl;
 		cout << "1. Piedra" << endl;

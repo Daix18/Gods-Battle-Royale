@@ -44,4 +44,5 @@ class God
 		string getName();
 		int getHealth();
 		int getNumberOfTools();
+		vector<string> getToolNames();
 };
