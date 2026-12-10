@@ -82,3 +82,8 @@ int God::getHealth()
 {
 	return this->health;
 }
+
+int God::getNumberOfTools()
+{
+	return this->tools.size();
+}

@@ -6,7 +6,7 @@
 #include "Tool.h"
 using namespace std;
 
-const int DRAW_DMG = 10;
+const int DRAW_DMG = 50;
 
 
 void Game::resolveRPS(God* player1, God* player2, int resultRPS)
@@ -27,17 +27,18 @@ void Game::resolveRPS(God* player1, God* player2, int resultRPS)
 }
 
 
-int Game::compareRPS(int choice1, int choice2)
+
+int Game::compareRPS(int player1Choice, int player2Choice)
 {
-	if (choice1 == choice2)
+	if (player1Choice == player2Choice)
 	{
 		return 0; // Empate
 	}
-	if ((choice1 == 1 && choice2 == 3) || (choice1 == 2 && choice2 == 1) || (choice1 == 3 && choice2 == 2))
+	if ((player1Choice == 1 && player2Choice == 3) || (player1Choice == 2 && player2Choice == 1) || (player1Choice == 3 && player2Choice == 2))
 	{
-		return 1; // Ganador: choice 1
+		return 1; // Ganador: player 1
 	}
-	return -1; // Ganador: choice 2
+	return -1; // Ganador: player 2
 }
 
 
@@ -91,11 +92,11 @@ God* Game::playRound(God* player, God* opponent)
 		}
 		enemyAction = rand() % 3 + 1;
 		
-		system("cls");
 		// PARA ENRIQUE
 		// DENTRO DE showAction SE PRINTEA LO QUE HACE CADA PERSONAJE
 		// LO HAGO EN UNA FUNCION APARTE PARA QUE EL CODIGO AQUI SEA MAS LEGIBLE
 		// PUEDES CAMBIAR LA FUNCION POR DENTRO PARA QUE TE CUADRE CON LA INTERFAZ
+		system("cls");
 		showAction(player, playerInput);
 		showAction(opponent, enemyAction);
 

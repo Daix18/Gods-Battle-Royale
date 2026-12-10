@@ -43,4 +43,5 @@ class God
 		int getId();
 		string getName();
 		int getHealth();
+		int getNumberOfTools();
 };
