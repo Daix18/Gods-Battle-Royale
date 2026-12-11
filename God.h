@@ -10,6 +10,7 @@ class God
 	private:
 		int id;
 		int health;
+		int initialhealth;
 		int damage;
 		int defense;
 		float attackMultiplier;
@@ -29,6 +30,7 @@ class God
 			this->damage = damage;
 			this->defense = defense;
 			this->health = health;
+			this->initialhealth = health;
 			this->attackMultiplier = attackMultiplier;
 			this->defenseMultiplier = defenseMultiplier;
 			this->healthMultiplier = healthMultiplier;
@@ -40,6 +42,7 @@ class God
 		void pickUpTool(const Tool& tool);
 		void swapTool(int numTool);
 		void showInfo() const;
+		void resetStats();
 		int getId();
 		string getName();
 		int getHealth();

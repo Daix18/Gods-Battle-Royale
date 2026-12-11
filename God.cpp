@@ -44,6 +44,20 @@ void God::setTool(const Tool& tool)
 
 void God::pickUpTool(const Tool& tool)
 {
+	if (this->tool.id == tool.id)
+	{
+		return;
+	}
+
+
+	for (int i = 0; i < this->tools.size(); i++)
+	{
+		if (tool.id == this->tools[i].id)
+		{
+			return;
+		}
+	}
+
 	this->tools.push_back(tool);
 }
 
@@ -66,6 +80,11 @@ void God::showInfo() const
 	cout << "Health: " << this->health << endl;
 	cout << "Current tool: " << this->tool.name << endl;
 	cout << "Inventory: " << this->tools.size() << endl;
+}
+
+void God::resetStats()
+{
+	this->health = this->initialhealth;
 }
 
 int God::getId()
