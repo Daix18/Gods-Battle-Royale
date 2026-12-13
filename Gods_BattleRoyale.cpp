@@ -157,7 +157,7 @@ int main()
 	vector<God*> winnerGods;
 	vector<God*> loserGods;
 	
-	int usuarioid;
+	int usuarioid = 0;
 
 	cout << "Hola" << endl;
 
@@ -175,8 +175,12 @@ int main()
 
 	vector<God> ListOfGods = CreateListGods(godsData, ListOfTools, numPlayers);
 
-	cout << "Elige tu personaje: ";
+	cout << "Elige tu personaje (1-" << numPlayers << "): ";
 	cin >> usuarioid;
+	while (usuarioid > numPlayers || usuarioid < 1) {
+		cout << "Elige un numero del 1 al " << numPlayers << ": ";
+		cin >> usuarioid;
+	}
 
 	God* userGod = FindGodById(usuarioid, ListOfGods);
 
@@ -188,7 +192,11 @@ int main()
 	cin >> toolid;
 
 	Tool* userTool = FindToolById(toolid, ListOfTools);
-
+	while (userTool == nullptr) {
+		cout << "Herramienta no válida, elige otra: ";
+		cin >> toolid;
+		userTool = FindToolById(toolid, ListOfTools);
+	}
 	userGod->setTool(*userTool);
 
 	vector<God*> allGodsAlive;
@@ -196,7 +204,7 @@ int main()
 
 	while (allGodsAlive.size() > 1)
 	{
-		SimulateRoundUser(game, userGod, allGodsAlive, winnerGods, loserGods);
+		SimulateRoundUser(game, userGod, allGodsAlive, winnerGods, loserGods, ListOfTools);
 
 
 		if (!IsGodInList(userGod, allGodsAlive))

@@ -41,7 +41,6 @@ class God
 		void setTool(const Tool& tool);
 		void pickUpTool(const Tool& tool);
 		void swapTool(int numTool);
-		bool hasTool(const Tool& tool);
 		void showInfo() const;
 		void resetStats();
 		int getId();
