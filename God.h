@@ -16,14 +16,14 @@ class God
 		float attackMultiplier;
 		float defenseMultiplier;
 		float healthMultiplier;
-	protected: 
+	protected:
 		string name;
 		Tool tool;
 		vector<Tool> tools;
 	public:
 
-		God(string name,int id,int damage, int defense, int health, 
-			float attackMultiplier, float defenseMultiplier, 
+		God(string name,int id,int damage, int defense, int health,
+			float attackMultiplier, float defenseMultiplier,
 			float healthMultiplier,Tool tool) : tool(tool) {
 			this->name = name;
 			this->id = id;
@@ -47,4 +47,7 @@ class God
 		int getId();
 		string getName();
 		int getHealth();
+		bool hasTool(const Tool& tool);
+		int getNumberOfTools();
+		vector<string> getToolNames();
 };

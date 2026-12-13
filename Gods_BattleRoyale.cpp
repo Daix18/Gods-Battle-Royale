@@ -137,6 +137,7 @@ int main()
 		{ 2, "Trident", 2, 20, 10 },
 		{ 3, "Sword", 3, 0, 30 }
 	};
+
 	vector<GodData> godsData = {
 		{ 1, "Zeus",       80, 40, 100, 2, 1, 2, 1 },
 		{ 2, "Poseidon",   60, 70, 120, 1, 2, 3, 2 },
