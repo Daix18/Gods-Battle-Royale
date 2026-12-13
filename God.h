@@ -10,27 +10,27 @@ class God
 	private:
 		int id;
 		int health;
-		int maxHealth;
+		int initialhealth;
 		int damage;
 		int defense;
 		float attackMultiplier;
 		float defenseMultiplier;
 		float healthMultiplier;
-	protected: 
+	protected:
 		string name;
 		Tool tool;
 		vector<Tool> tools;
 	public:
 
-		God(string name,int id,int damage, int defense, int health, 
-			float attackMultiplier, float defenseMultiplier, 
+		God(string name,int id,int damage, int defense, int health,
+			float attackMultiplier, float defenseMultiplier,
 			float healthMultiplier,Tool tool) : tool(tool) {
 			this->name = name;
 			this->id = id;
 			this->damage = damage;
 			this->defense = defense;
-			this->health = health;
-			this->maxHealth = health;
+			this->health = health * healthMultiplier;
+			this->initialhealth = this->health;
 			this->attackMultiplier = attackMultiplier;
 			this->defenseMultiplier = defenseMultiplier;
 			this->healthMultiplier = healthMultiplier;
@@ -42,8 +42,12 @@ class God
 		void pickUpTool(const Tool& tool);
 		void swapTool(int numTool);
 		void showInfo() const;
+		void resetStats();
 		int getId();
 		string getName();
 		int getHealth();
-		int getMaxHealth();
+		bool hasTool(const Tool& tool);
+		int getNumberOfTools();
+		const Tool& getEquippedTool() const;
+		vector<Tool> getInventory() const;
 };

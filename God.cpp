@@ -7,6 +7,7 @@ void God::receiveDamage(int damagereceived)
 	int effectiveDefense = (defense * defenseMultiplier) + this->tool.plusDefense;
 
 	int realDamage = damagereceived - effectiveDefense;
+	realDamage = this->tool.e->damageReceived(realDamage);
 
 	if (realDamage < 1)
 	{
@@ -33,7 +34,7 @@ bool God::isAlive() const
 void God::attack(God& objective)
 {
 	int effectiveDamage = (damage * attackMultiplier) + this->tool.plusAttack;
-
+	effectiveDamage = this->tool.e->damageDealt(effectiveDamage);
 	objective.receiveDamage(effectiveDamage);
 }
 
@@ -44,12 +45,15 @@ void God::setTool(const Tool& tool)
 
 void God::pickUpTool(const Tool& tool)
 {
-	this->tools.push_back(tool);
+	if (!this->hasTool(tool))
+	{
+		this->tools.push_back(tool);
+	}
 }
+
 
 void God::swapTool(int numTool)
 {
-
 	if (numTool >= 0 && numTool < this->tools.size())
 	{
 		Tool temporalTool = this->tool;
@@ -68,6 +72,11 @@ void God::showInfo() const
 	cout << "Inventory: " << this->tools.size() << endl;
 }
 
+void God::resetStats()
+{
+	this->health = this->initialhealth;
+}
+
 int God::getId()
 {
 	return this->id;
@@ -83,7 +92,40 @@ int God::getHealth()
 	return this->health;
 }
 
-int God::getMaxHealth()
+bool God::hasTool(const Tool& tool)
 {
-	return this->maxHealth;
+	if (this->tool.id == tool.id)
+	{
+		return true;
+	}
+
+	for (int i = 0; i < this->tools.size(); i++)
+	{
+		if (tool.id == this->tools[i].id)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+int God::getNumberOfTools()
+{
+	return this->tools.size() + 1;
+}
+
+const Tool& God::getEquippedTool() const
+{
+	return this->tool;
+}
+
+vector<Tool> God::getInventory() const
+{
+	vector<Tool> inventory;
+	inventory.push_back(this->tool);
+	for (const Tool& tool : this->tools)
+	{
+		inventory.push_back(tool);
+	}
+	return inventory;
 }

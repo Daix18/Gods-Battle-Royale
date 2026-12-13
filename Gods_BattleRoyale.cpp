@@ -67,7 +67,18 @@ vector<Tool> CreateListTools(const vector<ToolData>& toolsData, const vector<Pas
 	return tools;
 }
 
-void SimulateRoundNPC(Game& game, vector<God*>& restGodsNPCs, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods) {
+void giveNewTool(God* god, vector<Tool> ListOfTools)
+{
+	if (god->getNumberOfTools() <= ListOfTools.size()) {
+		for (const Tool& tool : ListOfTools) {
+			if (!god->hasTool(tool))
+				god->pickUpTool(tool);
+			break;
+		}
+	}
+}
+
+void SimulateRoundNPC(Game& game, vector<God*>& restGodsNPCs, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods, vector<Tool> ListOfTools) {
 	vector<God*> currentRound = restGodsNPCs;
 
 	for (int i = 0; i + 1 < currentRound.size(); i += 2) {
@@ -78,10 +89,11 @@ void SimulateRoundNPC(Game& game, vector<God*>& restGodsNPCs, vector<God*>& rest
 		God* loser = (winner == god1) ? god2 : god1;
 
 		UpdateGodLists(winner, loser, restGods, winnerGods, loserGods);
+		giveNewTool(winner, ListOfTools);
 	}
 }
 
-God* SimulateRoundUser(Game& game, God* userGod, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods){
+God* SimulateRoundUser(Game& game, God* userGod, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods, vector<Tool> ListOfTools){
 	vector<God*> possibleEnemies;
 
 	for (God* god : restGods)
@@ -96,12 +108,11 @@ God* SimulateRoundUser(Game& game, God* userGod, vector<God*>& restGods, vector<
 	int randomIndex = rand() % possibleEnemies.size();
 
 	God* enemyGod = possibleEnemies[randomIndex];
-
 	God* winner = game.playRound(userGod, enemyGod);
-
 	God* loser = (winner == userGod) ? enemyGod : userGod;
 
 	UpdateGodLists(winner, loser, restGods,	winnerGods,	loserGods);
+	giveNewTool(winner, ListOfTools);
 
 	return winner;
 }
@@ -113,7 +124,7 @@ int main()
 
 	Game game = Game();
 
-	InvisiblePassive aura(1, "Aura mistica", 40);
+	InvisiblePassive aura(1, "Aura mistica", 20);
 	DefensivePassive defensa(2, "Defensa divina", 20);
 	AttackPassive ataque(3, "Ataque divino", 30);
 
@@ -127,6 +138,7 @@ int main()
 		{ 2, "Trident", 2, 20, 10 },
 		{ 3, "Sword", 3, 0, 30 }
 	};
+
 	vector<GodData> godsData = {
 		{ 1, "Zeus",       80, 40, 100, 2, 1, 2, 1 },
 		{ 2, "Poseidon",   60, 70, 120, 1, 2, 3, 2 },
@@ -135,7 +147,7 @@ int main()
 		{ 5, "Ares",       100, 40, 90, 3, 1, 1, 2 },
 		{ 6, "Apollo",     85, 55, 95,  2, 2, 2, 3 },
 		{ 7, "Artemis",    90, 45, 100, 3, 1, 2, 1 },
-		{ 8, "Hephaestus",55, 100, 110,1, 3, 2, 2 },
+		{ 8, "Hephaestus", 55, 100, 110, 1, 3, 2, 2 },
 		{ 9, "Hermes",     75, 50, 90,  3, 1, 1, 3 },
 		{ 10, "Hera",     75, 50, 90,  3, 1, 1, 3 }
 	};
@@ -146,51 +158,46 @@ int main()
 	vector<God*> winnerGods;
 	vector<God*> loserGods;
 	
-	int usuarioid;
+	int usuarioid = 0;
 
-	// adaptacion a la UI: cout << "Hola" << endl;
-	game.window.showTitle();
+	cout << "Hola" << endl;
 
 	int numPlayers;
-	// adaptacion a la UI
-	// cout << "Elige cuantos jugadores va a haber: 1) 6 jugadores 2) 8 jugadores 3) 10 jugadores" << endl;
-	// cin >> numPlayers;
-	// while (numPlayers != 1 && numPlayers != 2 && numPlayers != 3)
-	// {
-	// 	cout << "Elige un numero del 1 al 3: ";
-	// 	cin >> numPlayers;
-	// }
-	numPlayers = game.window.chooseFromList("ELIGE CUANTOS JUGADORES VA A HABER", "Escribe el numero de una opcion",
-		{ "6 jugadores", "8 jugadores", "10 jugadores" }) + 1;
+	cout << "Elige cuantos jugadores va a haber: 1) 6 jugadores 2) 8 jugadores 3) 10 jugadores" << endl;
+	cin >> numPlayers;
+	while (numPlayers != 1 && numPlayers != 2 && numPlayers != 3)
+	{
+		cout << "Elige un numero del 1 al 3: ";
+		cin >> numPlayers;
+	}
 	if (numPlayers == 1) numPlayers = 6;
 	if (numPlayers == 2) numPlayers = 8;
 	if (numPlayers == 3) numPlayers = 10;
 
-
 	vector<God> ListOfGods = CreateListGods(godsData, ListOfTools, numPlayers);
 
-	// adaptacion a la UI
-	// cout << "Elige tu personaje: ";
-	// cin >> usuarioid;
-	usuarioid = game.window.chooseGod(numPlayers) + 1;
+	cout << "Elige tu personaje (1-" << numPlayers << "): ";
+	cin >> usuarioid;
+	while (usuarioid > numPlayers || usuarioid < 1) {
+		cout << "Elige un numero del 1 al " << numPlayers << ": ";
+		cin >> usuarioid;
+	}
 
 	God* userGod = FindGodById(usuarioid, ListOfGods);
 
-	// adaptacion a la UI
-	// cout << "Has elegido:" + userGod->getName() << endl;
+	cout << "Has elegido:" + userGod->getName() << endl;
 
 	//Darle la herramienta
-	vector<string> toolNames;
-	for (Tool& tool : ListOfTools) toolNames.push_back(tool.name);
-
 	int toolid;
-	// adaptacion a la UI
-	// cout << "Elige una herramienta para empezar el juego:" << endl;
-	// cin >> toolid;
-	toolid = game.window.chooseTool(toolNames) + 1;
+	cout << "Elige una herramienta para empezar el juego:" << endl;
+	cin >> toolid;
 
 	Tool* userTool = FindToolById(toolid, ListOfTools);
-
+	while (userTool == nullptr) {
+		cout << "Herramienta no válida, elige otra: ";
+		cin >> toolid;
+		userTool = FindToolById(toolid, ListOfTools);
+	}
 	userGod->setTool(*userTool);
 
 	vector<God*> allGodsAlive;
@@ -198,12 +205,11 @@ int main()
 
 	while (allGodsAlive.size() > 1)
 	{
-		SimulateRoundUser(game, userGod, allGodsAlive, winnerGods, loserGods);
+		SimulateRoundUser(game, userGod, allGodsAlive, winnerGods, loserGods, ListOfTools);
 
 		if (!IsGodInList(userGod, allGodsAlive))
 		{
-			// adaptacion a la UI: cout << "GAME OVER" << endl;
-			game.window.showMessage("GAME OVER");
+			cout << "GAME OVER" << endl;
 			break;
 		}
 
@@ -215,13 +221,11 @@ int main()
 				restGodsNPCs.push_back(god);
 		}
 
-
-		SimulateRoundNPC(game, restGodsNPCs, allGodsAlive, winnerGods, loserGods);
+		SimulateRoundNPC(game, restGodsNPCs, allGodsAlive, winnerGods, loserGods, ListOfTools);
 
 		if (allGodsAlive.size() == 1 && allGodsAlive[0] == userGod)
 		{
-			// adaptacion a la UI: cout << "¡HAS GANADO EL TORNEO!" << endl;
-			game.window.showMessage("HAS GANADO EL TORNEO!");
+			cout << "¡HAS GANADO EL TORNEO!" << endl;
 			break;
 		}
 	}
