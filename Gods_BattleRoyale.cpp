@@ -81,7 +81,7 @@ void SimulateRoundNPC(Game& game, vector<God*>& restGodsNPCs, vector<God*>& rest
 	}
 }
 
-God* SimulateRoundUser(Game& game, God* userGod, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods){
+God* SimulateRoundUser(Game& game, God* userGod, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods, vector<Tool> ListOfTools){
 	vector<God*> possibleEnemies;
 
 	for (God* god : restGods)
@@ -100,6 +100,16 @@ God* SimulateRoundUser(Game& game, God* userGod, vector<God*>& restGods, vector<
 	God* winner = game.playRound(userGod, enemyGod);
 
 	God* loser = (winner == userGod) ? enemyGod : userGod;
+
+	if (winner == userGod) {
+		if (userGod->getNumberOfTools() != ListOfTools.size()) { //
+			for (const Tool& tool : ListOfTools) {
+				userGod->pickUpTool(tool); //Obtiene una herramienta que no tenía antes
+				if (!userGod->hasTool(tool)) break;
+			}
+		}
+
+	}
 
 	UpdateGodLists(winner, loser, restGods,	winnerGods,	loserGods);
 
@@ -162,7 +172,6 @@ int main()
 	if (numPlayers == 2) numPlayers = 8;
 	if (numPlayers == 3) numPlayers = 10;
 
-
 	vector<God> ListOfGods = CreateListGods(godsData, ListOfTools, numPlayers);
 
 	cout << "Elige tu personaje: ";
@@ -187,6 +196,7 @@ int main()
 	while (allGodsAlive.size() > 1)
 	{
 		SimulateRoundUser(game, userGod, allGodsAlive, winnerGods, loserGods);
+
 
 		if (!IsGodInList(userGod, allGodsAlive))
 		{

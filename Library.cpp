@@ -63,6 +63,7 @@ void UpdateGodLists(God* winner, God* loser, vector<God*>& restGods, vector<God*
         EraseGodOfList(loser->getId(), loserGods);
         EraseGodOfList(loser->getId(), winnerGods);
         EraseGodOfList(loser->getId(), restGods);
+        loser->resetStats();
     }
     else
     {
