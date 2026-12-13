@@ -20,6 +20,7 @@ private:
 	int width;
 	int height;
 	vector<string> screen;   //una fila de texto por cada linea de la pantalla
+	CombatState lastState;   //ultimo combate dibujado
 
 	void clear();   //deja la pantalla en blanco
 	void show();   //imprime la pantalla en la consola
@@ -44,7 +45,9 @@ public:
 
 	int chooseGod(int total = NUM_GODS);   //muestra los primeros dioses hasta el total de jugadores y devuelve el dios elegido
 
-	int chooseTool(const vector<string>& names);   //lo mismo con las herramientas
+	int chooseTool(const vector<string>& names, const vector<string>& descriptions);   //lo mismo con las herramientas
+
+	int chooseCombatTool(const vector<string>& names, const vector<string>& descriptions);   //dialogo en el combate para elegir herramienta
 
 	void showCombat(const CombatState& state, const string& text);   //combate con texto y espera una tecla
 

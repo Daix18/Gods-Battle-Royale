@@ -71,9 +71,10 @@ void giveNewTool(God* god, vector<Tool> ListOfTools)
 {
 	if (god->getNumberOfTools() <= ListOfTools.size()) {
 		for (const Tool& tool : ListOfTools) {
-			if (!god->hasTool(tool))
+			if (!god->hasTool(tool)) {
 				god->pickUpTool(tool);
-			break;
+				break;   //solo sale cuando ha dado una nueva
+			}
 		}
 	}
 }
@@ -160,37 +161,34 @@ int main()
 	
 	int usuarioid = 0;
 
-	cout << "Hola" << endl;
+	// adaptacion a la UI
+	game.window.showTitle();
 
 	int numPlayers;
-	cout << "Elige cuantos jugadores va a haber: 1) 6 jugadores 2) 8 jugadores 3) 10 jugadores" << endl;
-	cin >> numPlayers;
-	while (numPlayers != 1 && numPlayers != 2 && numPlayers != 3)
-	{
-		cout << "Elige un numero del 1 al 3: ";
-		cin >> numPlayers;
-	}
+	// adaptacion a la UI
+	numPlayers = game.window.chooseFromList("ELIGE CUANTOS JUGADORES VA A HABER", "Escribe el numero de una opcion",
+		{ "6 jugadores", "8 jugadores", "10 jugadores" }) + 1;
 	if (numPlayers == 1) numPlayers = 6;
 	if (numPlayers == 2) numPlayers = 8;
 	if (numPlayers == 3) numPlayers = 10;
 
 	vector<God> ListOfGods = CreateListGods(godsData, ListOfTools, numPlayers);
 
-	cout << "Elige tu personaje (1-" << numPlayers << "): ";
-	cin >> usuarioid;
-	while (usuarioid > numPlayers || usuarioid < 1) {
-		cout << "Elige un numero del 1 al " << numPlayers << ": ";
-		cin >> usuarioid;
-	}
+	// adaptacion a la UI
+	usuarioid = game.window.chooseGod(numPlayers) + 1;
 
 	God* userGod = FindGodById(usuarioid, ListOfGods);
 
-	cout << "Has elegido:" + userGod->getName() << endl;
-
 	//Darle la herramienta
 	int toolid;
-	cout << "Elige una herramienta para empezar el juego:" << endl;
-	cin >> toolid;
+	// adaptacion a la UI
+	vector<string> toolNames;
+	vector<string> toolDescriptions;
+	for (const Tool& tool : ListOfTools) {
+		toolNames.push_back(tool.name);
+		toolDescriptions.push_back(tool.e->getDescription());
+	}
+	toolid = game.window.chooseTool(toolNames, toolDescriptions) + 1;
 
 	Tool* userTool = FindToolById(toolid, ListOfTools);
 	while (userTool == nullptr) {
@@ -209,7 +207,7 @@ int main()
 
 		if (!IsGodInList(userGod, allGodsAlive))
 		{
-			cout << "GAME OVER" << endl;
+			game.window.showMessage("GAME OVER");
 			break;
 		}
 
@@ -225,7 +223,7 @@ int main()
 
 		if (allGodsAlive.size() == 1 && allGodsAlive[0] == userGod)
 		{
-			cout << "¡HAS GANADO EL TORNEO!" << endl;
+			game.window.showMessage("HAS GANADO EL TORNEO!");
 			break;
 		}
 	}

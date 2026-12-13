@@ -109,6 +109,7 @@ void Window::drawHealth(int x, int y, const string& name, int health, int maxHea
 
 void Window::drawCombat(const CombatState& state, const string& text, const vector<string>& options)
 {
+	lastState = state;   //se guarda para el dialogo de herramientas
 	clear();
 
 	drawArt(96, 20, ART_FRONT[state.enemy]);   //enemigo arriba a la derecha
@@ -266,12 +267,11 @@ int Window::chooseGod(int total)
 	return chooseWithPreview("ELIGE A TU DIOS", "Escribe el numero de un dios para verlo", names, titles, arts);
 }
 
-int Window::chooseTool(const vector<string>& names)
+int Window::chooseTool(const vector<string>& names, const vector<string>& descriptions)
 {
 	if (names.empty() || names.size() > 3)
 		return -1;
 
-	//las herramientas no llevan subtitulo pero si se quisiera poner, iria aqui
 	vector<vector<string>> arts;
 
 	for (int i = 0; i < (int)names.size(); i++)
@@ -279,7 +279,28 @@ int Window::chooseTool(const vector<string>& names)
 		arts.push_back(TOOL_ART[i]);   //en orden igual que en el juego
 	}
 
-	return chooseWithPreview("ELIGE TU HERRAMIENTA", "Escribe el numero de una herramienta para verla", names, subtitles, arts);
+	return chooseWithPreview("ELIGE TU HERRAMIENTA", "Escribe el numero de una herramienta para verla", names, descriptions, arts);
+}
+
+int Window::chooseCombatTool(const vector<string>& names, const vector<string>& descriptions)
+{
+	if (names.empty())
+		return -1;
+
+	int total = (int)names.size();
+	if (total > 3)
+		total = 3;   //las que caben en el cuadro
+
+	drawCombat(lastState, "Elige una herramienta para usar este turno:", {});
+
+	for (int i = 0; i < total; i++)
+	{
+		string line = to_string(i + 1) + ". " + names[i] + " - " + descriptions[i];   //subtitulo con la pasiva
+		put(3, 35 + i, line.substr(0, 114));
+	}
+
+	show();
+	return readOption(total);
 }
 
 void Window::showCombat(const CombatState& state, const string& text)

@@ -40,20 +40,18 @@ void Game::resolveRPS(God* player1, God* player2, int resultRPS)
 }
 
 
-void Game::showAction(God* player, int action)
+string Game::showAction(God* player, int action)
 {
 	switch (action)
 	{
 	case 1:
-		cout << player->getName() << " ha elegido Piedra" << endl;
-		break;
+		return player->getName() + " ha elegido Piedra";
 	case 2:
-		cout << player->getName() << " ha elegido Papel" << endl;
-		break;
+		return player->getName() + " ha elegido Papel";
 	case 3:
-		cout << player->getName() << " ha elegido Tijeras" << endl;
-		break;
+		return player->getName() + " ha elegido Tijeras";
 	}
+	return "";
 }
 
 
@@ -67,15 +65,15 @@ void Game::chooseTool(God* god, bool isPlayer)
 	{
 		if (isPlayer) // Mostrar interfaz si el que elige es el jugador
 		{
-			cout << "Elige una herramienta para usar este turno:" << endl;
-			for (int i = 0; i < numTools; ++i)
+			// adaptacion a la UI antes se listaban con cout y se leia con cin
+			vector<string> names;
+			vector<string> descriptions;
+			for (const Tool& tool : inventory)
 			{
-				cout << i + 1 << ". " << inventory[i].name << endl;
+				names.push_back(tool.name);
+				descriptions.push_back(tool.e->getDescription());
 			}
-			while (toolChoice < 1 || toolChoice > numTools)
-			{
-				cin >> toolChoice;
-			}
+			toolChoice = window.chooseCombatTool(names, descriptions) + 1;
 		}
 		else // Eleccion random si es NPC
 		{
@@ -96,19 +94,21 @@ God* Game::playRound(God* player, God* opponent)
 	int enemyAction;
 	int enemyToolId;
 	
-	// PARA ENRIQUE
-	// AQUI SE INTRODUCE EL COMBATE ENTRE LOS DOS PERSONAJES
-	// PUEDES QUITAR EL PRIMER COUT PARA PONER TU INTERFAZ
-	// PERO QUIZA ES MEJOR PRINTEAR DESDE UNA FUNCION APARTE PARA MANTENER ESTA PARTE LEGIBLE
-	system("cls");
-	cout << "Combate entre " << player->getName() << "(Jugador) y " << opponent->getName() << "\n" << endl;
-	cout << "1. Empezar combate" << endl;
-	while (playerInput != 1)
-	{
-		cin >> playerInput;
-	}
-	system("cls");
-	
+	//adaptacion a la UI
+	CombatState state;
+	state.player = player->getId() - 1;
+	state.enemy = opponent->getId() - 1;
+	state.playerHealth = player->getHealth();
+	state.enemyHealth = opponent->getHealth();
+	//la vida maxima sale de resetear una copia sin tocar al dios real
+	God fullPlayer = *player;
+	God fullOpponent = *opponent;
+	fullPlayer.resetStats();
+	fullOpponent.resetStats();
+	state.playerMaxHealth = fullPlayer.getHealth();
+	state.enemyMaxHealth = fullOpponent.getHealth();
+	window.showCombat(state, "Combate entre " + player->getName() + " (Jugador) y " + opponent->getName());
+
 	// Loop de combate
 	while (player->isAlive() && opponent->isAlive())
 	{	
@@ -116,59 +116,39 @@ God* Game::playRound(God* player, God* opponent)
 		chooseTool(player, true);
 		chooseTool(opponent, false);
 
-		cout << "Herrameinta jugador: " << player->getEquippedTool().name << endl;
-		cout << "Herrameinta oponente: " << opponent->getEquippedTool().name << endl;
+		//adaptacion a la UI
+		string tools = "Tu: " + player->getEquippedTool().name + "  Rival: " + opponent->getEquippedTool().name;
 
 		// Obtenemos acciones de jugador y enemigo
-		cout << "Elige tu accion:" << endl;
-		cout << "1. Piedra" << endl;
-		cout << "2. Papel" << endl;
-		cout << "3. Tijeras" << endl;
-		cin >> playerInput;
-		if (playerInput < 1 || playerInput > 3)
-		{
-			cout << "Opcion invalida. Intenta de nuevo." << endl;
-		}
+		//adaptacion a la UI
+		playerInput = window.chooseAction(state, tools + ". Elige tu accion:", { "Piedra", "Papel", "Tijeras" }) + 1;
 		enemyAction = rand() % 3 + 1;
 		
-		// PARA ENRIQUE
-		// DENTRO DE showAction SE PRINTEA LO QUE HACE CADA PERSONAJE
-		// LO HAGO EN UNA FUNCION APARTE PARA QUE EL CODIGO AQUI SEA MAS LEGIBLE
-		// PUEDES CAMBIAR LA FUNCION POR DENTRO PARA QUE TE CUADRE CON LA INTERFAZ
-		system("cls");
-		showAction(player, playerInput);
-		showAction(opponent, enemyAction);
+		//adaptacion a la UI
+		string text = showAction(player, playerInput) + ". " + showAction(opponent, enemyAction);
 		if (!player->getEquippedTool().e->skipsRound() && !opponent->getEquippedTool().e->skipsRound())
 		{
 			resolveRPS(player, opponent, compareRPS(playerInput, enemyAction));
 		}
 		else
 		{
-			cout << "Se ha saltado el turno. Nadie recibe danho" << endl;
+			text += ". Se ha saltado el turno. Nadie recibe danho";
 		}
 
-		// PARA ENRIQUE
-		// ESTOS PRINTS LOS PUEDES QUITAR SI TIENES ALGUNA INTERFAZ PARA LA VIDA
-		cout << "Vida restante: " << endl;
-		cout << player->getName() << ": " << player->getHealth() << endl;
-		cout << opponent->getName() << ": " << opponent->getHealth() << "\n" << endl;
-
-		playerInput = -1;
-		cout << "1. Jugar siguiente turno" << endl;
-		while (playerInput != 1) {
-			cin >> playerInput;
-		}
-		system("cls");
+		//adaptacion a la UI: la vida se ve en las barras
+		state.playerHealth = player->getHealth();
+		state.enemyHealth = opponent->getHealth();
+		window.showCombat(state, text);
 	}
 
 	// Fin del combate
-	cout << "Combate finalizado! El ganador es: " << endl;
+	//adaptacion a la UI
 	if (opponent->isAlive())
 	{
-		cout << opponent->getName() << endl;
+		window.showCombat(state, "Combate finalizado! El ganador es: " + opponent->getName());
 		return opponent;
 	}
-	cout << player->getName() << endl;
+	window.showCombat(state, "Combate finalizado! El ganador es: " + player->getName());
 	return player;
 }
 
