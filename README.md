@@ -212,34 +212,23 @@ Proyecto de juego battle royale en C++ para la consola de Windows
 
 ### Tool
 **Descripción:**
-<!-- Qué representa esta clase. -->
+Esta clase representa una herramienta que usa cada personaje, sea el usuario o los NPCs
 
 #### Atributos
 
 | Nombre | Tipo | Acceso | Descripción |
 |--------|------|--------|-------------|
-| `id` | `int` | `public` | |
-| `name` | `string` | `public` | |
-| `e` | `const PassiveEffects*` | `public` | |
-| `plusDefense` | `int` | `public` | |
-| `plusAttack` | `int` | `public` | |
+| `id` | `int` | `public` | Variable identificativa de cada tipo de herramienta. |
+| `name` | `string` | `public` | Nombre de la herramienta. |
+| `e` | `const PassiveEffects*` | `public` | Referencia como puntero a un objeto del tipo PassiceEffects(#passiveeffects). |
+| `plusDefense` | `int` | `public` | Variable que altera el valor de la defensa del personaje que lleva la herramienta. |
+| `plusAttack` | `int` | `public` | Variable que altera el valor del ataque del personaje que lleva la herramienta. |
 
 #### Funciones
 
 ##### 🔹 `Tool(int id, string name, const PassiveEffects* e, int plusDefense, int plusAttack)`
 **Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `id` | `int` | |
-| `name` | `string` | |
-| `e` | `const PassiveEffects*` | |
-| `plusDefense` | `int` | |
-| `plusAttack` | `int` | |
-
-**Salida:** Constructor.
+Constructor de la clase.
 
 ##### 🔹 `int getId()`
 **Descripción:**
