@@ -266,10 +266,24 @@ Devuelve el identificador del efecto pasivo.
 **Hereda de:** `PassiveEffects`
 
 **Descripción:**
-<!-- Qué hace esta pasiva. -->
+Clase hija de PassiveEffects con el objetivo de ser una pasiva ofensiva: aumenta el daño que inflige el dios que la lleva, sumándole su value. 
 
 #### Atributos
 Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
+
+#### Funciones
+
+##### 🔹 `AttackPassive(int id, string name, int value)`
+**Descripción:**
+El constructor no guarda nada propio de la clase hija, hereda las propiedades del padre.
+
+##### 🔹 `int damageDealt(int damage) const override`
+**Descripción:**
+La funcion damageDealt sobreescribe al funcion de la clase padre y suma value al daño que se le pasa por referencia, devolviendo esa suma.
+
+##### 🔹 `string getDescription() const override`
+**Descripción:**
+La funcion de getDescription convierte el value de la pasiva en un string, para poder mostrarlo en el menu y enseñar cuando ha aumentado su ataque con dicha herramienta.
 
 ---
 
@@ -277,10 +291,24 @@ Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
 **Hereda de:** `PassiveEffects`
 
 **Descripción:**
-<!-- Qué hace esta pasiva. -->
+La clase hija DefensePassive de Passiveffects es una clase que tiene el objetivo de ser una pasiva defensiva: aumenta la defensa del dios que la lleva, sumando su value.
 
 #### Atributos
 Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
+
+#### Funciones
+
+##### 🔹 `DefensivePassive(int id, string name, int value)`
+**Descripción:**
+El constructor no guarda nada propio de la clase hija, hereda las propiedades del padre.
+
+##### 🔹 `int damageReceived(int damage) const override`
+**Descripción:**
+La función damageReceived() sobreescribe a la función de la clase hija, reduciendo el daño que recibe el dios junto al value de la pasiva, y devolviendo el resultado, asegurandose también de que el daño no baje de 0, siendo siempre el mínimo 0 de daño.
+
+##### 🔹 `string getDescription() const override`
+**Descripción:**
+La función getDescription() conveirte el value de la pasiva en un string, para poder mostrarlo en el menu y enseñar cuanto ha aumentado la defensa con dicha herramienta
 
 ---
 
@@ -288,10 +316,24 @@ Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
 **Hereda de:** `PassiveEffects`
 
 **Descripción:**
-<!-- Qué hace esta pasiva. -->
+La clase hija InvisiblePassive es una clase que tiene el objetivo de poder saltar rondas, no es ni ofensiva ni defensiva, en base a una probabilidad, el dios se salta una ronda.
 
 #### Atributos
 Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
+
+#### Funciones
+
+##### 🔹 `InvisiblePassive(int id, string name, int value)`
+**Descripción:**
+El constructor no guarda nada propio de la clase hija, hereda las propiedades del padre.
+
+##### 🔹 `string getDescription() const override`
+**Descripción:**
+La función getDescription() convierte el value de la pasiva en un string, para poder mostrarlo en el menu, mostrando la probabilidad de saltarse una ronda.
+
+##### 🔹 `bool skipsRound() const override`
+**Descripción:**
+La función skipsRound(), en base a random que genera una probabilidad, si el value es mayor que dicho random, devuelve que se puede saltarse de ronda, a lo contrario, no se puede saltar de ronda.
 
 ---
 
@@ -400,157 +442,85 @@ Es la estructura que recoge toda la información necesaria para la creación de 
 
 ##### 🔹 `God* FindGodById(int id, vector<God>& gods)`
 **Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `id` | `int` | |
-| `gods` | `vector<God>&` | |
-
-**Salida:** `God*`
+Dado un identificador y una lista, recorre dicha lista en busca de el elemento que su propio identificador coincida con el valor pasado por parámetro y devuelve ese elemento de la lista.
 
 ##### 🔹 `God* FindGodById(int id, vector<God*>& gods)`
 **Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `id` | `int` | |
-| `gods` | `vector<God*>&` | |
-
-**Salida:** `God*`
+Es la misma función que la anterior pero con sobrecarga para poder usarla con lista de objectos y con lista de referencias a objetos.
 
 ##### 🔹 `void EraseGodOfList(int id, vector<God*>& gods)`
 **Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `id` | `int` | |
-| `gods` | `vector<God*>&` | |
-
-**Salida:** `void`
+Dado un identificador y una lista de dioses, la función busca el dios con el mismo identificador que la variable pasada por parámetro y elimina el dios de la lista.
 
 ##### 🔹 `Tool* FindToolById(int id, vector<Tool*>& tools)`
 **Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `id` | `int` | |
-| `tools` | `vector<Tool*>&` | |
-
-**Salida:** `Tool*`
+Dado un identificador y una lista de herramientas cualquiera, recorre la lista en busca de un elemento que su identificador coincida con la variable pasada por parámetro.
 
 ##### 🔹 `Tool* FindToolById(int id, vector<Tool>& tools)`
 **Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `id` | `int` | |
-| `tools` | `vector<Tool>&` | |
-
-**Salida:** `Tool*`
+Es la misma función que la anterior pero con sobrecarga para poder usarla con lista de objectos y con lista de referencias a objetos.
 
 ##### 🔹 `bool IsGodInList(God* god, vector<God*>& gods)`
 **Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `god` | `God*` | |
-| `gods` | `vector<God*>&` | |
-
-**Salida:** `bool`
+Dada la referencia de un dios y una lista de dioses, recorre la lista en busca del dios, si encuentra el dios devuelve true.
 
 ##### 🔹 `void UpdateGodLists(God* winner, God* loser, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods)`
 **Descripción:**
+Se trata de una función que comprueba el estado de todos los dioses, organizándolos en listas de victorias y derrotas. También hay una lista que se pasa por parámetros y hace referencia a la lista de dioses que quedan vivos, el conjunto de ambas listas.
 
-**Entradas:**
+Si el dios ganador no estaba en ninguna lista, porque no había participado en ninguna batalla, se añade a la lista de los victoriosos; si estaba en la lista de los victoriosos, al igual que en la de derrotados, se mantiene en esa lista.
 
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `winner` | `God*` | |
-| `loser` | `God*` | |
-| `restGods` | `vector<God*>&` | |
-| `winnerGods` | `vector<God*>&` | |
-| `loserGods` | `vector<God*>&` | |
-
-**Salida:** `void`
+Si el dios perdedor no estaba en ninguna lista o estaba en la lista de los victoriosos, se mueve a la lista de los perdedores, eliminándolo de la lista de las victorias; si estaba en la lista de los derrotados, se elimina de la lista y del juego.
 
 ---
 
 ## Programa principal
 **Descripción:**
-<!-- Explicar el flujo del programa de principio a fin. -->
+Se trata del código central del juego, dónde se hace la interacción con el usuario. Haciéndole elegir el número de personajes, su personaje y su herramienta. 
+
+Se presenta el bucle de juego, donde se iteran las rondas hasta que el jugador gane o muera. Se divide en dos grandes partes, la simulación de las batallas del usuario contra un NPC elegido de forma aleatoria y las batallas de los NPCs entre ellos por parejas de forma automática.
+
+Cada dios tiene dos vidas: la primera derrota lo pasa a la lista de derrotados, y la segunda lo elimina del juego. Si el usuario gana un combate, consigue herramientas nuevas.
 
 ### Funciones
 
 ##### 🔹 `vector<God> CreateListGods(const vector<GodData>& godsData, const vector<Tool>& tools, int numPlayers)`
 **Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `godsData` | `const vector<GodData>&` | |
-| `tools` | `const vector<Tool>&` | |
-| `numPlayers` | `int` | |
-
-**Salida:** `vector<God>`
+Crea los dioses que participan en la partida a partir de sus datos base creados anteriormente al inicio del juego (godsData). Solo coge los numPlayers primeros, y a cada uno le asigna la herramienta cuyo id coincide con su toolId. Devuelve un vector<God>.
 
 ##### 🔹 `vector<Tool> CreateListTools(const vector<ToolData>& toolsData, const vector<PassiveEffects*> passiveEffectsData)`
 **Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `toolsData` | `const vector<ToolData>&` | |
-| `passiveEffectsData` | `const vector<PassiveEffects*>` | |
-
-**Salida:** `vector<Tool>`
+Crea las herramientas a partir de sus datos (toolData). A cada una le asocia el efecto pasivo cuyo id coincide con su passiveId. Devuelve un vector<Tool>.
 
 ##### 🔹 `void SimulateRoundNPC(Game& game, vector<God*>& restGodsNPCs, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods)`
 **Descripción:**
+Simula de forma automática los combates entre los dioses no controlados por el usuario. Los empareja de dos en dos según su orden en la lista, resuelve cada combate con game.simRound y actualiza las listas con UpdateGodLists. Si el número de NPCs es impar, el último no combate esa ronda. La función devuelve el dios ganador.
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `game` | `Game&` | |
-| `restGodsNPCs` | `vector<God*>&` | |
-| `restGods` | `vector<God*>&` | |
-| `winnerGods` | `vector<God*>&` | |
-| `loserGods` | `vector<God*>&` | |
-
-**Salida:** `void`
+| `game` | `Game&` | La referencia de la clase Game |
+| `restGodsNPCs` | `vector<God*>&` | Lista de los dioses vivos excepto el del usuario. |
+| `restGods` | `vector<God*>&` | Lista de todos los dioses vivos. Se modifica: se eliminan los perdedores. |
+| `winnerGods` | `vector<God*>&` | Lista de los dioses que han ganado algún combate. |
+| `loserGods` | `vector<God*>&` | Lista de los dioses perdedores. |
 
 ##### 🔹 `God* SimulateRoundUser(Game& game, God* userGod, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods)`
 **Descripción:**
+Gestiona el combate del usuario. Elige un rival aleatorio entre los dioses vivos, juega el combate con game.playRound y, si el usuario gana, le da herramientas que todavía no tenía. Después actualiza las listas con UpdateGodLists y devuelve el ganador. La función devuelve el dios ganador.
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `game` | `Game&` | |
-| `userGod` | `God*` | |
-| `restGods` | `vector<God*>&` | |
-| `winnerGods` | `vector<God*>&` | |
-| `loserGods` | `vector<God*>&` | |
-
-**Salida:** `God*`
+| `game` | `Game&` | La referencia de la clase Game. |
+| `userGod` | `God*` | Dios del usuario. |
+| `restGods` | `vector<God*>&` | Lista de todos los dioses vivos, de la que se elige el rival. |
+| `winnerGods` | `vector<God*>&` |Lista de los dioses que han ganado algún combate. |
+| `loserGods` | `vector<God*>&` | Listo de los dioses perdedores. |
+| `ListOfTools` | `const vector<Tool>&` | Lista de todas las herramientas del juego, de la que el usuario recibe las nuevas al ganar. |
 
 ##### 🔹 `int main()`
 **Descripción:**
-
-**Entradas:** Ninguna.
-
-**Salida:** `int`
+Prepara la partida y ejecuta el bucle principal.
