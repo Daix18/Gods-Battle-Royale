@@ -9,5 +9,5 @@ int AttackPassive::damageDealt(int damage) const
 string AttackPassive::getDescription() const
 {
 	string value = to_string(this->value);
-	return "Aumenta tu ataque en " + value;
+	return "Tu siguiente ataque con esta herramienta tiene +" + value + " de danho";
 }

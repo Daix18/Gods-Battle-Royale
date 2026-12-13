@@ -13,5 +13,5 @@ int DefensivePassive::damageReceived(int damage) const
 string DefensivePassive::getDescription() const
 {
 	string value = to_string(this->value);
-	return "Aumenta tu defensa en " + value;
+	return "Tu defensa con esta herramienta ha aumentado +" + value + " de defensa";
 }
