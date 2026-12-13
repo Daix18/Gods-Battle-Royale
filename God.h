@@ -29,8 +29,8 @@ class God
 			this->id = id;
 			this->damage = damage;
 			this->defense = defense;
-			this->health = health;
-			this->initialhealth = health;
+			this->health = health * healthMultiplier;
+			this->initialhealth = this->health;
 			this->attackMultiplier = attackMultiplier;
 			this->defenseMultiplier = defenseMultiplier;
 			this->healthMultiplier = healthMultiplier;
@@ -46,4 +46,5 @@ class God
 		int getId();
 		string getName();
 		int getHealth();
+		bool hasTool(const Tool& tool);
 };

@@ -44,26 +44,17 @@ void God::setTool(const Tool& tool)
 
 void God::pickUpTool(const Tool& tool)
 {
-	if (this->tool.id == tool.id)
+	if (this->hasTool(tool))
 	{
 		return;
-	}
-
-
-	for (int i = 0; i < this->tools.size(); i++)
-	{
-		if (tool.id == this->tools[i].id)
-		{
-			return;
-		}
 	}
 
 	this->tools.push_back(tool);
 }
 
+
 void God::swapTool(int numTool)
 {
-
 	if (numTool >= 0 && numTool < this->tools.size())
 	{
 		Tool temporalTool = this->tool;
@@ -100,4 +91,21 @@ string God::getName()
 int God::getHealth()
 {
 	return this->health;
+}
+
+bool God::hasTool(const Tool& tool)
+{
+	if (this->tool.id == tool.id)
+	{
+		return true;
+	}
+
+	for (int i = 0; i < this->tools.size(); i++)
+	{
+		if (tool.id == this->tools[i].id)
+		{
+			return true;
+		}
+	}
+	return false;
 }
