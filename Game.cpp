@@ -92,7 +92,6 @@ void Game::chooseTool(God* god, bool isPlayer)
 }
 
 
-// Ejecuta una ronda entre jugador y NPC con interfaz
 God* Game::playRound(God* player, God* opponent)
 {
 	int playerInput = -1;
@@ -170,7 +169,6 @@ God* Game::playRound(God* player, God* opponent)
 }
 
 
-// Simula la ronda entre dos NPCs sin interfaz
 God* Game::simRound(God* god1, God* god2)
 {
 	int action1, action2;

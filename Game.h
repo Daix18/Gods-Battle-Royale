@@ -6,7 +6,7 @@ using namespace std;
 
 class Game
 {
-protected:
+private:
 	int compareRPS(int choice1, int choice2);
 	void resolveRPS(God* player1, God* player2, int resultRPS);
 	void showAction(God* player, int action);

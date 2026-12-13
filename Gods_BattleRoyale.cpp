@@ -127,6 +127,7 @@ int main()
 		{ 2, "Trident", 2, 20, 10 },
 		{ 3, "Sword", 3, 0, 30 }
 	};
+
 	vector<GodData> godsData = {
 		{ 1, "Zeus",       80, 40, 100, 2, 1, 2, 1 },
 		{ 2, "Poseidon",   60, 70, 120, 1, 2, 3, 2 },
@@ -184,10 +185,6 @@ int main()
 	vector<God*> allGodsAlive;
 	for (God& god : ListOfGods) allGodsAlive.push_back(&god);
 
-	// TEST
-	Tool* testTool = FindToolById(3, ListOfTools);
-	userGod->pickUpTool(*testTool);
-	// END TEST
 	while (allGodsAlive.size() > 1)
 	{
 		SimulateRoundUser(game, userGod, allGodsAlive, winnerGods, loserGods);
