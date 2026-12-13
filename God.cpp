@@ -7,6 +7,7 @@ void God::receiveDamage(int damagereceived)
 	int effectiveDefense = (defense * defenseMultiplier) + this->tool.plusDefense;
 
 	int realDamage = damagereceived - effectiveDefense;
+	realDamage = this->tool.e->damageReceived(realDamage);
 
 	if (realDamage < 1)
 	{
@@ -33,7 +34,7 @@ bool God::isAlive() const
 void God::attack(God& objective)
 {
 	int effectiveDamage = (damage * attackMultiplier) + this->tool.plusAttack;
-
+	effectiveDamage = this->tool.e->damageDealt(effectiveDamage);
 	objective.receiveDamage(effectiveDamage);
 }
 
@@ -49,6 +50,13 @@ void God::pickUpTool(const Tool& tool)
 		return;
 	}
 
+	for (int i = 0; i < this->tools.size(); i++)
+	{
+		if (tool.id == this->tools[i].id)
+		{
+			return;
+		}
+	}
 	this->tools.push_back(tool);
 }
 
@@ -108,4 +116,20 @@ bool God::hasTool(const Tool& tool)
 		}
 	}
 	return false;
+}
+
+int God::getNumberOfTools()
+{
+	return this->tools.size() + 1;
+}
+
+vector<string> God::getToolNames()
+{
+	vector<string> toolNames;
+	toolNames.push_back(this->tool.name);
+	for (const Tool& tool : this->tools)
+	{
+		toolNames.push_back(tool.name);
+	}
+	return toolNames;
 }
