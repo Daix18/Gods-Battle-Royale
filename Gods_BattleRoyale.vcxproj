@@ -148,6 +148,7 @@
     <ClCompile Include="PassiveEffects.cpp" />
     <ClCompile Include="Tool.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="Window.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AttackPassive.h" />
@@ -158,6 +159,9 @@
     <ClInclude Include="PassiveEffects.h" />
     <ClInclude Include="Tool.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="GodArt.h" />
+    <ClInclude Include="ToolArt.h" />
+    <ClInclude Include="Window.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -41,20 +41,23 @@ int Game::compareRPS(int choice1, int choice2)
 }
 
 
-void Game::showAction(God* player, int action)
+// adaptacion a la UI
+// void Game::showAction(God* player, int action)
+// case 1: cout << player->getName() << " ha elegido Piedra" << endl; break;
+// case 2: cout << player->getName() << " ha elegido Papel" << endl; break;
+// case 3: cout << player->getName() << " ha elegido Tijeras" << endl; break;
+string Game::showAction(God* player, int action)
 {
 	switch (action)
 	{
 	case 1:
-		cout << player->getName() << " ha elegido Piedra" << endl;
-		break;
+		return player->getName() + " ha elegido Piedra";
 	case 2:
-		cout << player->getName() << " ha elegido Papel" << endl;
-		break;
+		return player->getName() + " ha elegido Papel";
 	case 3:
-		cout << player->getName() << " ha elegido Tijeras" << endl;
-		break;
+		return player->getName() + " ha elegido Tijeras";
 	}
+	return "";
 }
 
 
@@ -63,66 +66,94 @@ God* Game::playRound(God* player, God* opponent)
 {
 	int playerInput = -1;
 	int enemyAction;
-	
-	// PARA ENRIQUE
-	// AQUI SE INTRODUCE EL COMBATE ENTRE LOS DOS PERSONAJES
-	// PUEDES QUITAR EL PRIMER COUT PARA PONER TU INTERFAZ
-	// PERO QUIZA ES MEJOR PRINTEAR DESDE UNA FUNCION APARTE PARA MANTENER ESTA PARTE LEGIBLE
-	cout << "Jugador: " << player->getName() << " vs Oponente: " << opponent->getName() << "\n" << endl;
-	cout << "1. Empezar combate" << endl;
-	while (playerInput != 1)
-	{
-		cin >> playerInput;
-	}
-	system("cls");
-	
+
+	//Datos necesarios para la interfaz de combate:
+	CombatState state;
+	state.player = player->getId() - 1;
+	state.enemy = opponent->getId() - 1;
+	state.playerHealth = player->getHealth();
+	state.playerMaxHealth = player->getMaxHealth();
+	state.enemyHealth = opponent->getHealth();
+	state.enemyMaxHealth = opponent->getMaxHealth();
+
+	// adaptacion a la UI
+	// // PARA ENRIQUE
+	// // AQUI SE INTRODUCE EL COMBATE ENTRE LOS DOS PERSONAJES
+	// // PUEDES QUITAR EL PRIMER COUT PARA PONER TU INTERFAZ
+	// // PERO QUIZA ES MEJOR PRINTEAR DESDE UNA FUNCION APARTE PARA MANTENER ESTA PARTE LEGIBLE
+	// cout << "Jugador: " << player->getName() << " vs Oponente: " << opponent->getName() << "\n" << endl;
+	// cout << "1. Empezar combate" << endl;
+	// while (playerInput != 1)
+	// {
+	// 	cin >> playerInput;
+	// }
+	// system("cls");
+	window.showCombat(state, "Jugador: " + player->getName() + " vs Oponente: " + opponent->getName());
+
 	// Loop de combate
 	while (player->isAlive() && opponent->isAlive())
-	{	
+	{
 		// Obtenemos acciones de jugador y enemigo
-		cout << "Elige tu accion:" << endl;
-		cout << "1. Piedra" << endl;
-		cout << "2. Papel" << endl;
-		cout << "3. Tijeras" << endl;
-		cin >> playerInput;
-		if (playerInput < 1 || playerInput > 3)
-		{
-			cout << "Opcion invalida. Intenta de nuevo." << endl;
-		}
-		enemyAction = rand() % 3 + 1;
 		
-		system("cls");
-		// PARA ENRIQUE
-		// DENTRO DE showAction SE PRINTEA LO QUE HACE CADA PERSONAJE
-		// LO HAGO EN UNA FUNCION APARTE PARA QUE EL CODIGO AQUI SEA MAS LEGIBLE
-		// PUEDES CAMBIAR LA FUNCION POR DENTRO PARA QUE TE CUADRE CON LA INTERFAZ
-		showAction(player, playerInput);
-		showAction(opponent, enemyAction);
+		// adaptacion a la UI
+		// cout << "Elige tu accion:" << endl;
+		// cout << "1. Piedra" << endl;
+		// cout << "2. Papel" << endl;
+		// cout << "3. Tijeras" << endl;
+		// cin >> playerInput;
+		// if (playerInput < 1 || playerInput > 3)
+		// {
+		// 	cout << "Opcion invalida. Intenta de nuevo." << endl;
+		// }
+		playerInput = window.chooseAction(state, "Elige tu accion:", { "Piedra", "Papel", "Tijeras" }) + 1;
+		enemyAction = rand() % 3 + 1;
+
+		// adaptacion a la UI
+		// system("cls");
+		// // PARA ENRIQUE
+		// // DENTRO DE showAction SE PRINTEA LO QUE HACE CADA PERSONAJE
+		// // LO HAGO EN UNA FUNCION APARTE PARA QUE EL CODIGO AQUI SEA MAS LEGIBLE
+		// // PUEDES CAMBIAR LA FUNCION POR DENTRO PARA QUE TE CUADRE CON LA INTERFAZ
+		// showAction(player, playerInput);
+		// showAction(opponent, enemyAction);
+		string text = showAction(player, playerInput) + ". " + showAction(opponent, enemyAction);
 
 		resolveRPS(player, opponent, compareRPS(playerInput, enemyAction));
 
-		// PARA ENRIQUE
-		// ESTOS PRINTS LOS PUEDES QUITAR SI TIENES ALGUNA INTERFAZ PARA LA VIDA
-		cout << "Vida restante: " << endl;
-		cout << player->getName() << ": " << player->getHealth() << endl;
-		cout << opponent->getName() << ": " << opponent->getHealth() << "\n" << endl;
+		// adaptacion a la UI
+		// // PARA ENRIQUE
+		// // ESTOS PRINTS LOS PUEDES QUITAR SI TIENES ALGUNA INTERFAZ PARA LA VIDA
+		// cout << "Vida restante: " << endl;
+		// cout << player->getName() << ": " << player->getHealth() << endl;
+		// cout << opponent->getName() << ": " << opponent->getHealth() << "\n" << endl;
+		//
+		// playerInput = -1;
+		// cout << "1. Jugar siguiente turno" << endl;
+		// while (playerInput != 1) {
+		// 	cin >> playerInput;
+		// }
+		// system("cls");
 
-		playerInput = -1;
-		cout << "1. Jugar siguiente turno" << endl;
-		while (playerInput != 1) {
-			cin >> playerInput;
-		}
-		system("cls");
+		// Vida restante en las barras de la ventana
+		state.playerHealth = player->getHealth();
+		state.enemyHealth = opponent->getHealth();
+		window.showCombat(state, text);
 	}
 
 	// Fin del combate
-	cout << "Combate finalizado! El ganador es: " << endl;
+	
+	// adaptacion a la UI:
+	// cout << "Combate finalizado! El ganador es: " << endl;
 	if (opponent->isAlive())
 	{
-		cout << opponent->getName() << endl;
+		// adaptacion a la UI:
+		// cout << opponent->getName() << endl;
+		window.showCombat(state, "Combate finalizado! El ganador es: " + opponent->getName());
 		return opponent;
 	}
-	cout << player->getName() << endl;
+	// adaptacion a la UI:
+	// cout << player->getName() << endl;
+	window.showCombat(state, "Combate finalizado! El ganador es: " + player->getName());
 	return player;
 }
 

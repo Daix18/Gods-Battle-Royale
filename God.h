@@ -10,6 +10,7 @@ class God
 	private:
 		int id;
 		int health;
+		int maxHealth;
 		int damage;
 		int defense;
 		float attackMultiplier;
@@ -29,6 +30,7 @@ class God
 			this->damage = damage;
 			this->defense = defense;
 			this->health = health;
+			this->maxHealth = health;
 			this->attackMultiplier = attackMultiplier;
 			this->defenseMultiplier = defenseMultiplier;
 			this->healthMultiplier = healthMultiplier;
@@ -43,4 +45,5 @@ class God
 		int getId();
 		string getName();
 		int getHealth();
+		int getMaxHealth();
 };
