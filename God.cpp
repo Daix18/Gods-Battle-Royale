@@ -45,19 +45,10 @@ void God::setTool(const Tool& tool)
 
 void God::pickUpTool(const Tool& tool)
 {
-	if (this->hasTool(tool))
+	if (!this->hasTool(tool))
 	{
-		return;
+		this->tools.push_back(tool);
 	}
-
-	for (int i = 0; i < this->tools.size(); i++)
-	{
-		if (tool.id == this->tools[i].id)
-		{
-			return;
-		}
-	}
-	this->tools.push_back(tool);
 }
 
 
@@ -123,13 +114,18 @@ int God::getNumberOfTools()
 	return this->tools.size() + 1;
 }
 
-vector<string> God::getToolNames()
+const Tool& God::getEquippedTool() const
 {
-	vector<string> toolNames;
-	toolNames.push_back(this->tool.name);
+	return this->tool;
+}
+
+vector<Tool> God::getInventory() const
+{
+	vector<Tool> inventory;
+	inventory.push_back(this->tool);
 	for (const Tool& tool : this->tools)
 	{
-		toolNames.push_back(tool.name);
+		inventory.push_back(tool);
 	}
-	return toolNames;
+	return inventory;
 }

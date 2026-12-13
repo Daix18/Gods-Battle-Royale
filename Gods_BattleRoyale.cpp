@@ -67,7 +67,18 @@ vector<Tool> CreateListTools(const vector<ToolData>& toolsData, const vector<Pas
 	return tools;
 }
 
-void SimulateRoundNPC(Game& game, vector<God*>& restGodsNPCs, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods) {
+void giveNewTool(God* god, vector<Tool> ListOfTools)
+{
+	if (god->getNumberOfTools() <= ListOfTools.size()) {
+		for (const Tool& tool : ListOfTools) {
+			if (!god->hasTool(tool))
+				god->pickUpTool(tool);
+			break;
+		}
+	}
+}
+
+void SimulateRoundNPC(Game& game, vector<God*>& restGodsNPCs, vector<God*>& restGods, vector<God*>& winnerGods, vector<God*>& loserGods, vector<Tool> ListOfTools) {
 	vector<God*> currentRound = restGodsNPCs;
 
 	for (int i = 0; i + 1 < currentRound.size(); i += 2) {
@@ -78,6 +89,7 @@ void SimulateRoundNPC(Game& game, vector<God*>& restGodsNPCs, vector<God*>& rest
 		God* loser = (winner == god1) ? god2 : god1;
 
 		UpdateGodLists(winner, loser, restGods, winnerGods, loserGods);
+		giveNewTool(winner, ListOfTools);
 	}
 }
 
@@ -96,22 +108,11 @@ God* SimulateRoundUser(Game& game, God* userGod, vector<God*>& restGods, vector<
 	int randomIndex = rand() % possibleEnemies.size();
 
 	God* enemyGod = possibleEnemies[randomIndex];
-
 	God* winner = game.playRound(userGod, enemyGod);
-
 	God* loser = (winner == userGod) ? enemyGod : userGod;
 
-	if (winner == userGod) {
-		if (userGod->getNumberOfTools() != ListOfTools.size()) { //
-			for (const Tool& tool : ListOfTools) {
-				userGod->pickUpTool(tool); //Obtiene una herramienta que no tenía antes
-				if (!userGod->hasTool(tool)) break;
-			}
-		}
-
-	}
-
 	UpdateGodLists(winner, loser, restGods,	winnerGods,	loserGods);
+	giveNewTool(winner, ListOfTools);
 
 	return winner;
 }
@@ -123,7 +124,7 @@ int main()
 
 	Game game = Game();
 
-	InvisiblePassive aura(1, "Aura mistica", 40);
+	InvisiblePassive aura(1, "Aura mistica", 20);
 	DefensivePassive defensa(2, "Defensa divina", 20);
 	AttackPassive ataque(3, "Ataque divino", 30);
 
@@ -146,7 +147,7 @@ int main()
 		{ 5, "Ares",       100, 40, 90, 3, 1, 1, 2 },
 		{ 6, "Apollo",     85, 55, 95,  2, 2, 2, 3 },
 		{ 7, "Artemis",    90, 45, 100, 3, 1, 2, 1 },
-		{ 8, "Hephaestus",55, 100, 110,1, 3, 2, 2 },
+		{ 8, "Hephaestus", 55, 100, 110, 1, 3, 2, 2 },
 		{ 9, "Hermes",     75, 50, 90,  3, 1, 1, 3 },
 		{ 10, "Hera",     75, 50, 90,  3, 1, 1, 3 }
 	};
@@ -206,7 +207,6 @@ int main()
 	{
 		SimulateRoundUser(game, userGod, allGodsAlive, winnerGods, loserGods, ListOfTools);
 
-
 		if (!IsGodInList(userGod, allGodsAlive))
 		{
 			cout << "GAME OVER" << endl;
@@ -221,8 +221,7 @@ int main()
 				restGodsNPCs.push_back(god);
 		}
 
-
-		SimulateRoundNPC(game, restGodsNPCs, allGodsAlive, winnerGods, loserGods);
+		SimulateRoundNPC(game, restGodsNPCs, allGodsAlive, winnerGods, loserGods, ListOfTools);
 
 		if (allGodsAlive.size() == 1 && allGodsAlive[0] == userGod)
 		{

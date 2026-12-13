@@ -23,7 +23,7 @@ int Game::compareRPS(int player1Choice, int player2Choice)
 
 
 void Game::resolveRPS(God* player1, God* player2, int resultRPS)
-{
+{	
 	if (resultRPS == 1)
 	{	
 		player1->attack(*player2);
@@ -61,7 +61,7 @@ void Game::chooseTool(God* god, bool isPlayer)
 {
 	int toolChoice = -1;
 	int numTools = god->getNumberOfTools();
-	vector<string> toolNames = god->getToolNames();
+	vector<Tool> inventory = god->getInventory();
 
 	if (numTools > 1)
 	{
@@ -70,7 +70,7 @@ void Game::chooseTool(God* god, bool isPlayer)
 			cout << "Elige una herramienta para usar este turno:" << endl;
 			for (int i = 0; i < numTools; ++i)
 			{
-				cout << i + 1 << ". " << toolNames[i] << endl;
+				cout << i + 1 << ". " << inventory[i].name << endl;
 			}
 			while (toolChoice < 1 || toolChoice > numTools)
 			{
@@ -87,8 +87,6 @@ void Game::chooseTool(God* god, bool isPlayer)
 			god->swapTool(toolChoice - 2);
 		}
 	}
-
-
 }
 
 
@@ -118,8 +116,8 @@ God* Game::playRound(God* player, God* opponent)
 		chooseTool(player, true);
 		chooseTool(opponent, false);
 
-		cout << "Herrameinta jugador: " << player->getToolNames()[0] << endl;
-		cout << "Herrameinta oponente: " << opponent->getToolNames()[0] << endl;
+		cout << "Herrameinta jugador: " << player->getEquippedTool().name << endl;
+		cout << "Herrameinta oponente: " << opponent->getEquippedTool().name << endl;
 
 		// Obtenemos acciones de jugador y enemigo
 		cout << "Elige tu accion:" << endl;
@@ -140,8 +138,14 @@ God* Game::playRound(God* player, God* opponent)
 		system("cls");
 		showAction(player, playerInput);
 		showAction(opponent, enemyAction);
-
-		resolveRPS(player, opponent, compareRPS(playerInput, enemyAction));
+		if (!player->getEquippedTool().e->skipsRound() && !opponent->getEquippedTool().e->skipsRound())
+		{
+			resolveRPS(player, opponent, compareRPS(playerInput, enemyAction));
+		}
+		else
+		{
+			cout << "Se ha saltado el turno. Nadie recibe danho" << endl;
+		}
 
 		// PARA ENRIQUE
 		// ESTOS PRINTS LOS PUEDES QUITAR SI TIENES ALGUNA INTERFAZ PARA LA VIDA
@@ -175,6 +179,8 @@ God* Game::simRound(God* god1, God* god2)
 
 	while (god1->isAlive() && god2->isAlive())
 	{
+		chooseTool(god1, false);
+		chooseTool(god2, false);
 		action1 = rand() % 3 + 1;
 		action2 = rand() % 3 + 1;
 		resolveRPS(god1, god2, compareRPS(action1, action2));
