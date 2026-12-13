@@ -48,5 +48,6 @@ class God
 		int getHealth();
 		bool hasTool(const Tool& tool);
 		int getNumberOfTools();
-		vector<string> getToolNames();
+		const Tool& getEquippedTool() const;
+		vector<Tool> getInventory() const;
 };

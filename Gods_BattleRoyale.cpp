@@ -104,8 +104,9 @@ God* SimulateRoundUser(Game& game, God* userGod, vector<God*>& restGods, vector<
 	if (winner == userGod) {
 		if (userGod->getNumberOfTools() != ListOfTools.size()) { //
 			for (const Tool& tool : ListOfTools) {
-				userGod->pickUpTool(tool); //Obtiene una herramienta que no tenía antes
-				if (!userGod->hasTool(tool)) break;
+				if (!userGod->hasTool(tool)) 
+					userGod->pickUpTool(tool); //Obtiene una herramienta que no tenía antes
+					break;
 			}
 		}
 
@@ -223,6 +224,7 @@ int main()
 
 
 		SimulateRoundNPC(game, restGodsNPCs, allGodsAlive, winnerGods, loserGods);
+
 
 		if (allGodsAlive.size() == 1 && allGodsAlive[0] == userGod)
 		{
