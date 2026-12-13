@@ -45,19 +45,10 @@ void God::setTool(const Tool& tool)
 
 void God::pickUpTool(const Tool& tool)
 {
-	if (this->hasTool(tool))
+	if (!this->hasTool(tool))
 	{
-		return;
+		this->tools.push_back(tool);
 	}
-
-	for (int i = 0; i < this->tools.size(); i++)
-	{
-		if (tool.id == this->tools[i].id)
-		{
-			return;
-		}
-	}
-	this->tools.push_back(tool);
 }
 
 
