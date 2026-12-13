@@ -216,79 +216,49 @@ Constructor de la clase.
 
 ##### 🔹 `int getId()`
 **Descripción:**
-
-**Entradas:** Ninguna.
-
-**Salida:** `int`
-
+Devuelve la variable id del objeto.
 ---
 
 ### PassiveEffects
 **Descripción:**
-<!-- Qué representa esta clase base abstracta y cómo la usan sus subclases. -->
+Es la clase encargada de manejar los efectos pasivos que se le asignan a los objetos tipo Tool.
 
 #### Atributos
 
 | Nombre | Tipo | Acceso | Descripción |
 |--------|------|--------|-------------|
-| `id` | `int` | `private` | |
-| `name` | `string` | `protected` | |
-| `value` | `int` | `protected` | |
+| `id` | `int` | `private` | Variable identificadora. |
+| `name` | `string` | `protected` | Nombre del efecto. |
+| `value` | `int` | `protected` | Valor del efecto. |
 
 #### Funciones
 
 ##### 🔹 `PassiveEffects(int id, string name, int value)`
 **Descripción:**
-
+Constructor de la clase.
 ##### 🔹 `virtual ~PassiveEffects()`
 **Descripción:**
-
-**Entradas:** Ninguna.
-
-**Salida:** Destructor.
+Destructor de la clase
 
 ##### 🔹 `virtual int damageDealt(int damage) const`
 **Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `damage` | `int` | |
-
-**Salida:** `int`
+Función virtual que modifica el daño que inflige el dios al atacar. Por defecto lo devuelve sin cambios; las pasivas que afectan al ataque la sobrescriben.
 
 ##### 🔹 `virtual int damageReceived(int damage) const`
 **Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `damage` | `int` | |
-
-**Salida:** `int`
+Función virtual que modifica el daño que recibe el dios al ser atacado. Por defecto lo devuelve sin cambios; las pasivas que afectan a la defensa la sobrescrieben.
 
 ##### 🔹 `virtual string getDescription() const = 0`
 **Descripción:**
-
-**Entradas:** Ninguna.
-
-**Salida:** `string`
+Función virtual pura (= 0) y constante que devuelve un string con la descripción de la pasiva, para que el menú la muestre. La base no la implementa, lo que obliga a cada hija a definir la suya y convierte a PassiveEffects en una clase abstracta: no se puede crear directamente, solo sus hijas.
 
 ##### 🔹 `virtual bool skipsRound() const`
 **Descripción:**
-
-**Entradas:** Ninguna.
-
-**Salida:** `bool`
+Funcion virtual constante. La base es para que Game, que solo tiene un puntero a PassiveEffects, pueda preguntárselo a cualquier pasiva sin saber de qué tipo es, haciendo que se ejecute automitcamente la versión de la hija real (polimorfismo) 
 
 ##### 🔹 `int getId() const`
 **Descripción:**
-
-**Entradas:** Ninguna.
-
-**Salida:** `int`
+Devuelve el identificador del efecto pasivo.
 
 ---
 
@@ -301,29 +271,6 @@ Constructor de la clase.
 #### Atributos
 Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
 
-#### Funciones
-
-##### 🔹 `AttackPassive(int id, string name, int value)`
-**Descripción:**
-
-##### 🔹 `int damageDealt(int damage) const override`
-**Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `damage` | `int` | |
-
-**Salida:** `int`
-
-##### 🔹 `string getDescription() const override`
-**Descripción:**
-
-**Entradas:** Ninguna.
-
-**Salida:** `string`
-
 ---
 
 ### DefensivePassive
@@ -335,29 +282,6 @@ Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
 #### Atributos
 Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
 
-#### Funciones
-
-##### 🔹 `DefensivePassive(int id, string name, int value)`
-**Descripción:**
-
-##### 🔹 `int damageReceived(int damage) const override`
-**Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `damage` | `int` | |
-
-**Salida:** `int`
-
-##### 🔹 `string getDescription() const override`
-**Descripción:**
-
-**Entradas:** Ninguna.
-
-**Salida:** `string`
-
 ---
 
 ### InvisiblePassive
@@ -368,25 +292,6 @@ Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
 
 #### Atributos
 Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
-
-#### Funciones
-
-##### 🔹 `InvisiblePassive(int id, string name, int value)`
-**Descripción:**
-
-##### 🔹 `string getDescription() const override`
-**Descripción:**
-
-**Entradas:** Ninguna.
-
-**Salida:** `string`
-
-##### 🔹 `bool skipsRound() const override`
-**Descripción:**
-
-**Entradas:** Ninguna.
-
-**Salida:** `bool`
 
 ---
 
@@ -479,35 +384,17 @@ Sin atributos.
 
 ## Library (estructuras de datos y funciones auxiliares)
 **Descripción:**
-<!-- Qué contiene este módulo. -->
+Clase auxiliar con funciones que se usan en el main para ordenar el código, facilitar el acceso a las otras clases si las quieres usar y evitar las dependencias circulares.
 
 ### Estructuras
 
 #### `GodData`
 **Descripción:**
-
-| Nombre | Tipo | Descripción |
-|------|------|-------------|
-| `id` | `int` | |
-| `name` | `string` | |
-| `attack` | `int` | |
-| `defense` | `int` | |
-| `health` | `int` | |
-| `attackMultiplier` | `float` | |
-| `defenseMultiplier` | `float` | |
-| `healthMultiplier` | `float` | |
-| `toolId` | `int` | |
+Es la estructura que recoge toda la información necesaria para la creación un dios. Para evitar dependencias circulares se ha puesto el id de la herramienta, en vez de la referencia del objeto.
 
 #### `ToolData`
 **Descripción:**
-
-| Nombre | Tipo | Descripción |
-|------|------|-------------|
-| `id` | `int` | |
-| `name` | `string` | |
-| `passiveId` | `int` | |
-| `plusDefense` | `int` | |
-| `plusAttack` | `int` | |
+Es la estructura que recoge toda la información necesaria para la creación de una herramienta. Para evitar dependencias circulares se ha puesto el id del efecto pasivo que altera la herramienta, en vez de la referencia del objeto.
 
 ### Funciones
 
