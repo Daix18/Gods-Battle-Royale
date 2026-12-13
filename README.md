@@ -81,22 +81,6 @@ Proyecto de juego battle royale en C++ para la consola de Windows
 ##### 🔹 `God(string name, int id, int damage, int defense, int health, float attackMultiplier, float defenseMultiplier, float healthMultiplier, Tool tool)`
 **Descripción:**
 
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `name` | `string` | |
-| `id` | `int` | |
-| `damage` | `int` | |
-| `defense` | `int` | |
-| `health` | `int` | |
-| `attackMultiplier` | `float` | |
-| `defenseMultiplier` | `float` | |
-| `healthMultiplier` | `float` | |
-| `tool` | `Tool` | |
-
-**Salida:** Constructor.
-
 ##### 🔹 `void receiveDamage(int damagereceived)`
 **Descripción:**
 
@@ -256,16 +240,6 @@ Constructor de la clase.
 ##### 🔹 `PassiveEffects(int id, string name, int value)`
 **Descripción:**
 
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `id` | `int` | |
-| `name` | `string` | |
-| `value` | `int` | |
-
-**Salida:** Constructor.
-
 ##### 🔹 `virtual ~PassiveEffects()`
 **Descripción:**
 
@@ -332,16 +306,6 @@ Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
 ##### 🔹 `AttackPassive(int id, string name, int value)`
 **Descripción:**
 
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `id` | `int` | |
-| `name` | `string` | |
-| `value` | `int` | |
-
-**Salida:** Constructor.
-
 ##### 🔹 `int damageDealt(int damage) const override`
 **Descripción:**
 
@@ -375,16 +339,6 @@ Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
 
 ##### 🔹 `DefensivePassive(int id, string name, int value)`
 **Descripción:**
-
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `id` | `int` | |
-| `name` | `string` | |
-| `value` | `int` | |
-
-**Salida:** Constructor.
 
 ##### 🔹 `int damageReceived(int damage) const override`
 **Descripción:**
@@ -420,16 +374,6 @@ Hereda todos los atributos de `PassiveEffects`. No tiene atributos propios.
 ##### 🔹 `InvisiblePassive(int id, string name, int value)`
 **Descripción:**
 
-**Entradas:**
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `id` | `int` | |
-| `name` | `string` | |
-| `value` | `int` | |
-
-**Salida:** Constructor.
-
 ##### 🔹 `string getDescription() const override`
 **Descripción:**
 
@@ -457,10 +401,6 @@ Sin atributos.
 
 ##### 🔹 `Game()`
 **Descripción:**
-
-**Entradas:** Ninguna.
-
-**Salida:** Constructor.
 
 ##### 🔹 `God* playRound(God* player, God* opponent)` (`public`)
 **Descripción:**
