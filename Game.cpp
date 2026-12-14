@@ -6,7 +6,7 @@
 #include "Tool.h"
 using namespace std;
 
-const int DRAW_DMG = 50;
+const int DRAW_DMG = 70;
 
 int Game::compareRPS(int player1Choice, int player2Choice)
 {
@@ -94,19 +94,18 @@ God* Game::playRound(God* player, God* opponent)
 	int enemyAction;
 	int enemyToolId;
 	
+	// Resetear vida al maximo antes de empezar el combate
+	player->resetStats();
+	opponent->resetStats();
+
 	//adaptacion a la UI
 	CombatState state;
 	state.player = player->getId() - 1;
 	state.enemy = opponent->getId() - 1;
 	state.playerHealth = player->getHealth();
 	state.enemyHealth = opponent->getHealth();
-	//la vida maxima sale de resetear una copia sin tocar al dios real
-	God fullPlayer = *player;
-	God fullOpponent = *opponent;
-	fullPlayer.resetStats();
-	fullOpponent.resetStats();
-	state.playerMaxHealth = fullPlayer.getHealth();
-	state.enemyMaxHealth = fullOpponent.getHealth();
+	state.playerMaxHealth = player->getHealth();
+	state.enemyMaxHealth = opponent->getHealth();
 	window.showCombat(state, "Combate entre " + player->getName() + " (Jugador) y " + opponent->getName());
 
 	// Loop de combate
@@ -117,11 +116,11 @@ God* Game::playRound(God* player, God* opponent)
 		chooseTool(opponent, false);
 
 		//adaptacion a la UI
-		string tools = "Tu: " + player->getEquippedTool().name + "  Rival: " + opponent->getEquippedTool().name;
+		string tools = player->getName() + ": " + player->getEquippedTool().name + "    " + opponent->getName() + ": " + opponent->getEquippedTool().name;
 
 		// Obtenemos acciones de jugador y enemigo
 		//adaptacion a la UI
-		playerInput = window.chooseAction(state, tools + ". Elige tu accion:", { "Piedra", "Papel", "Tijeras" }) + 1;
+		playerInput = window.chooseAction(state, tools + ". | Elige tu accion:", { "Piedra", "Papel", "Tijeras" }) + 1;
 		enemyAction = rand() % 3 + 1;
 		
 		//adaptacion a la UI
@@ -156,6 +155,8 @@ God* Game::playRound(God* player, God* opponent)
 God* Game::simRound(God* god1, God* god2)
 {
 	int action1, action2;
+	god1->resetStats();
+	god2->resetStats();
 
 	while (god1->isAlive() && god2->isAlive())
 	{

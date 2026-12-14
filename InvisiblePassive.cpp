@@ -2,7 +2,7 @@
 
 string InvisiblePassive::getDescription() const
 {
-	return "Eres invisile, tienes" + to_string(this->value) + "% de probabilidad de saltar la ronda.";
+	return "Eres invisible: " + to_string(this->value) + "% de probabilidad de saltar el turno.";
 }
 
 bool InvisiblePassive::skipsRound() const

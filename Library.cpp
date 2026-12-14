@@ -68,6 +68,5 @@ void UpdateGodLists(God* winner, God* loser, vector<God*>& restGods, vector<God*
     {
         EraseGodOfList(loser->getId(), winnerGods);
         loserGods.push_back(loser);
-        loser->resetStats();
     }
 }

@@ -67,7 +67,7 @@ vector<Tool> CreateListTools(const vector<ToolData>& toolsData, const vector<Pas
 	return tools;
 }
 
-void giveNewTool(God* god, vector<Tool> ListOfTools)
+void giveNewTool(Game& game, God* god, vector<Tool> ListOfTools, bool showInterface = false)
 {
 	if (god->getNumberOfTools() <= ListOfTools.size()) {
 		for (const Tool& tool : ListOfTools) {
@@ -75,6 +75,10 @@ void giveNewTool(God* god, vector<Tool> ListOfTools)
 				god->pickUpTool(tool);
 				break;   //solo sale cuando ha dado una nueva
 			}
+		}
+		if (showInterface)
+		{
+			game.window.showMessage("Has obtenido una nueva herramienta en tu inventario!");
 		}
 	}
 }
@@ -90,7 +94,7 @@ void SimulateRoundNPC(Game& game, vector<God*>& restGodsNPCs, vector<God*>& rest
 		God* loser = (winner == god1) ? god2 : god1;
 
 		UpdateGodLists(winner, loser, restGods, winnerGods, loserGods);
-		giveNewTool(winner, ListOfTools);
+		giveNewTool(game, winner, ListOfTools, false);
 	}
 }
 
@@ -113,8 +117,10 @@ God* SimulateRoundUser(Game& game, God* userGod, vector<God*>& restGods, vector<
 	God* loser = (winner == userGod) ? enemyGod : userGod;
 
 	UpdateGodLists(winner, loser, restGods,	winnerGods,	loserGods);
-	giveNewTool(winner, ListOfTools);
 
+	bool showInterface = (winner == userGod);
+	giveNewTool(game, winner, ListOfTools, showInterface);
+	
 	return winner;
 }
 
@@ -135,22 +141,22 @@ int main()
 	};
 
 	vector<ToolData> toolData = {
-		{ 1, "Hammer", 1, 10, 20 },
-		{ 2, "Trident", 2, 20, 10 },
-		{ 3, "Sword", 3, 0, 30 }
+		{ 1, "Bomba de humo", 1, 10, 10 },
+		{ 2, "Escudo Divino", 2, 20, 0 },
+		{ 3, "Espada Divina", 3, 0, 30 }
 	};
 
 	vector<GodData> godsData = {
-		{ 1, "Zeus",       80, 40, 100, 2, 1, 2, 1 },
-		{ 2, "Poseidon",   60, 70, 120, 1, 2, 3, 2 },
-		{ 3, "Hades",      90, 50, 90,  3, 1, 2, 3 },
-		{ 4, "Athena",     65, 90, 100, 1, 3, 2, 1 },
-		{ 5, "Ares",       100, 40, 90, 3, 1, 1, 2 },
-		{ 6, "Apollo",     85, 55, 95,  2, 2, 2, 3 },
-		{ 7, "Artemis",    90, 45, 100, 3, 1, 2, 1 },
-		{ 8, "Hephaestus", 55, 100, 110, 1, 3, 2, 2 },
-		{ 9, "Hermes",     75, 50, 90,  3, 1, 1, 3 },
-		{ 10, "Hera",     75, 50, 90,  3, 1, 1, 3 }
+		{ 1, "Zeus",       60, 30, 190, 2, 1, 2, 1 },
+		{ 2, "Poseidon",   135, 10, 105, 1, 2, 3, 2 },
+		{ 3, "Hades",      40, 30, 170, 3, 1, 2, 3 },
+		{ 4, "Atenea",     120, 12, 175, 1, 3, 2, 1 },
+		{ 5, "Ares",       45, 25, 275, 3, 1, 1, 2 },
+		{ 6, "Apollo",     55, 25, 135, 2, 2, 2, 3 },
+		{ 7, "Artemis",    50, 30, 150, 3, 1, 2, 1 },
+		{ 8, "Hephaestus", 125, 7, 170, 1, 3, 2, 2 },
+		{ 9, "Hermes",     35, 45, 305, 3, 1, 1, 3 },
+		{ 10, "Hera",     40, 35, 320, 3, 1, 1, 3 }
 	};
 
 	vector<Tool> ListOfTools = CreateListTools(toolData,passiveEffectsData);
@@ -201,15 +207,21 @@ int main()
 	vector<God*> allGodsAlive;
 	for (God& god : ListOfGods) allGodsAlive.push_back(&god);
 
+	int livesLeft = 2;
 	while (allGodsAlive.size() > 1)
 	{
 		SimulateRoundUser(game, userGod, allGodsAlive, winnerGods, loserGods, ListOfTools);
-
 		if (!IsGodInList(userGod, allGodsAlive))
 		{
 			game.window.showMessage("GAME OVER");
 			break;
 		}
+
+		if (IsGodInList(userGod, loserGods))
+		{
+			livesLeft = 1;
+		}
+		game.window.showMessage("Sigues en el torneo! Vidas restantes: " + to_string(livesLeft));
 
 		vector<God*> restGodsNPCs;
 
