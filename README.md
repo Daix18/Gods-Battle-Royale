@@ -364,88 +364,88 @@ La función skipsRound(), en base a random que genera una probabilidad, si el va
 
 ### Game
 **Descripción:**
-<!-- De qué se encarga esta clase. -->
+Se encarga de la simulación de combates jugador-NPC y NPC-NPC. Simula combates tipo piedra-papel-tijeras entre dos dioses, donde el ganador en cada turno ataca al perdedor, hasta que uno de los dos muere. Los empates se resuelven con un daño fijo a ambos dioses. 
+Cada jugador elige una herramienta de su inventario antes de cada ciclo de piedra-papel-tijeras. Las elecciones de los NPCs se hacen de forma aleatoria.
 
 #### Atributos
-Sin atributos.
+| Nombre | Tipo | Acceso | Descripción |
+|--------|------|--------|-------------|
+| `window` | `Window` | `public` | Ventana de la interfaz donde se muestra el juego. |
 
 #### Funciones
 
 ##### 🔹 `Game()`
 **Descripción:**
+Constructor de la clase.
 
 ##### 🔹 `God* playRound(God* player, God* opponent)` (`public`)
 **Descripción:**
+Se encarga de simular un combate entre jugador y NPC, mostrando la interfaz y leyendo los inputs del jugador. Devuelve un puntero al dios ganador.
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `player` | `God*` | |
-| `opponent` | `God*` | |
-
-**Salida:** `God*`
+| `player` | `God*` | Puntero al dios del jugador. |
+| `opponent` | `God*` | Puntero al dios del oponente. |
 
 ##### 🔹 `God* simRound(God* god1, God* god2)` (`public`)
 **Descripción:**
+Simula un combate entre dos NPCs. Usa la misma lógica que playRound, pero sin mostrar la interfaz ni leer inputs. Devuelve un puntero al dios ganador.
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `god1` | `God*` | |
-| `god2` | `God*` | |
-
-**Salida:** `God*`
+| `god1` | `God*` | Puntero al primer dios NPC. |
+| `god2` | `God*` | Puntero al segundo dios NPC. |
 
 ##### 🔹 `int compareRPS(int choice1, int choice2)` (`private`)
 **Descripción:**
+Compara las elecciones de piedra-papel-tijeras de dos personajes y devuelve el resultado: 0 si empate, 1 si gana el primero, 2 si gana el segundo.
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `choice1` | `int` | |
-| `choice2` | `int` | |
-
-**Salida:** `int`
+| `choice1` | `int` | Elección del primer personaje. |
+| `choice2` | `int` | Elección del segundo personaje. |
 
 ##### 🔹 `void resolveRPS(God* player1, God* player2, int resultRPS)` (`private`)
 **Descripción:**
+Resuelve el piedra-papel-tijeras según el resultado de compareRPS. Si hay un ganador, el ganador ataca al perdedor. Si hay empate, ambos jugadores reciben un daño fijo definido en el cabecero de `Game.cpp`.
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `player1` | `God*` | |
-| `player2` | `God*` | |
-| `resultRPS` | `int` | |
+| `player1` | `God*` | Puntero al primer personaje. |
+| `player2` | `God*` | Puntero al segundo personaje. |
+| `resultRPS` | `int` | Resultado del piedra-papel-tijeras. |
 
-**Salida:** `void`
-
-##### 🔹 `void showAction(God* player, int action)` (`private`)
+##### 🔹 `string showAction(God* player, int action)` (`private`)
 **Descripción:**
+Genera un string con la acción que ha tomado un personaje en el piedra-papel-tijeras, para mostrarlo en la interfaz.
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `player` | `God*` | |
-| `action` | `int` | |
+| `player` | `God*` | Puntero al personaje. |
+| `action` | `int` | Acción tomada por el personaje. (1, 2 o 3)|
 
-**Salida:** `void`
 
 ##### 🔹 `void chooseTool(God* player, bool isPlayer)` (`private`)
 **Descripción:**
+Proceso de elección de una de las herramientas del inventario de un personaje. Si es el jugador, se muestra la interfaz y se leen inputs. Si es un NPC, se elige aleatoriamente.
+
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `player` | `God*` | |
-| `isPlayer` | `bool` | |
-
-**Salida:** `void`
+| `player` | `God*` | Puntero al personaje. |
+| `isPlayer` | `bool` | Indica si el personaje es un jugador o un NPC. |
 
 ---
 
