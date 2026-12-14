@@ -107,15 +107,11 @@ Función que se encarga de recibir el daño de otros dioses, teniendo en cuenta 
 |-----------|------|-------------|
 | `damagereceived` | `int` | Daño recibido de otros dioses. |
 
-**Salida:** `void`
-
 ##### 🔹 `bool isAlive() const`
 **Descripción:**
 Función que comprueba si el dios esta vivo, es constante ya que no se modifica ningún valor, devolviendo solamente si es verdadero o falso.
 
 **Entradas:** Ninguna.
-
-**Salida:** `bool`
 
 ##### 🔹 `void attack(God& objective)`
 **Descripción:**
@@ -127,8 +123,6 @@ Función que se encarga de los dioses ataquen a otro dios, teniendo en cuenta el
 |-----------|------|-------------|
 | `objective` | `God&` | Referencia al dios objetivo, donde no se copia nada, así lo que se haga con objective, afecta al dios orignal. |
 
-**Salida:** `void`
-
 ##### 🔹 `void setTool(const Tool& tool)`
 **Descripción:**
 Función que recibe la herramienta por referencia constante, así que no se copia al pasarla ni se puede modificar la original. Después se guarda una copia como herramienta equipada del dios
@@ -138,8 +132,6 @@ Función que recibe la herramienta por referencia constante, así que no se copi
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
 | `tool` | `const Tool&` | Herramienta que es constante, es la herramienta que se le añade al dios. |
-
-**Salida:** `void`
 
 ##### 🔹 `void pickUpTool(const Tool& tool)`
 **Descripción:**
@@ -151,8 +143,6 @@ Función que recoge la herramienta por referencia constante, que no copia al pas
 |-----------|------|-------------|
 | `tool` | `const Tool&` | Herramienta que es constante, es la herramienta que se va a guardar en el inventario. |
 
-**Salida:** `void`
-
 ##### 🔹 `void swapTool(int numTool)`
 **Descripción:**
 Función que se encarga de intercambiar la herramienta con la que tiene el dios equipada, comprobando que la posición sea válida y menor que el tamaño del inventario de las herramientas. Si es correcto, se intercambia la herramienta usando una variable temporal.
@@ -163,15 +153,12 @@ Función que se encarga de intercambiar la herramienta con la que tiene el dios 
 |-----------|------|-------------|
 | `numTool` | `int` | Posición del inventario que el jugador elige, siendo 0 la primera, 1 la segunda. Así hasta el final del inventario. |
 
-**Salida:** `void`
-
 ##### 🔹 `void showInfo() const`
 **Descripción:**
 Muestra diferentes estadísticas del dios. Como la vida, daño, defensa y herramienta equipada.
 
 **Entradas:** Ninguna.
 
-**Salida:** `void`
 
 ##### 🔹 `void resetStats()`
 **Descripción:**
@@ -179,15 +166,12 @@ Función que resetea la vida de dios a su valor original.
 
 **Entradas:** Ninguna.
 
-**Salida:** `void`
-
 ##### 🔹 `int getId()`
 **Descripción:**
 Función que devuelve el id del dios.
 
 **Entradas:** Ninguna.
 
-**Salida:** `int`
 
 ##### 🔹 `string getName()`
 **Descripción:**
@@ -195,7 +179,6 @@ Función que devuelve el nombre del dios.
 
 **Entradas:** Ninguna.
 
-**Salida:** `string`
 
 ##### 🔹 `int getHealth()`
 **Descripción:**
@@ -203,7 +186,6 @@ Función que devuelve la vida del dios.
 
 **Entradas:** Ninguna.
 
-**Salida:** `int`
 
 ##### 🔹 `bool hasTool(const Tool& tool)`
 **Descripción:**
@@ -215,8 +197,6 @@ Función que devuelve un booleano, comprueba que la herramienta ha cogido el dio
 |-----------|------|-------------|
 | `tool` | `const Tool&` | Herramienta que es constante, es la herramienta que comprueba con la herramienta que tiene el dios si tiene el mismo id  |
 
-**Salida:** `bool`
-
 
 ##### 🔹 `int getNumberOfTools()`
 **Descripción:**
@@ -224,15 +204,18 @@ Función que devuelve la cantidad de herramientas que tiene el dios.
 
 **Entradas:** Ninguna.
 
-**Salida:** `int`
-
-##### 🔹 `vector<string> getToolNames()`
+##### 🔹 `const Tool& getEquippedTool()`
 **Descripción:**
-Función que devuelve el nombre de las herramientas.
+Función que devuelve la herramienta equipada del dios como una referencia constante.
 
 **Entradas:** Ninguna.
 
-**Salida:** `vector<string>`
+
+##### 🔹 `vector<Tool> getInventory() const`
+**Descripción:**
+Función que devuelve el inventario de herramientas del dios.
+
+**Entradas:** Ninguna.
 
 ---
 
