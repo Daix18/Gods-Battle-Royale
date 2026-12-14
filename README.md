@@ -58,23 +58,23 @@ Proyecto de juego battle royale en C++ para la consola de Windows
 
 ### God
 **Descripción:**
-<!-- Qué representa esta clase. -->
+Clase que actúa como player y como enemigo, guardando estadísticas, multiplicadores, herramientas e inventario. Se encarga de luchar contra otros dioses y comunicarse con otras clases como Tool y Game, haciendo que no se duplique código.
 
 #### Atributos
 
 | Nombre | Tipo | Acceso | Descripción |
 |--------|------|--------|-------------|
-| `id` | `int` | `private` | |
-| `health` | `int` | `private` | |
-| `initialhealth` | `int` | `private` | |
-| `damage` | `int` | `private` | |
-| `defense` | `int` | `private` | |
-| `attackMultiplier` | `float` | `private` | |
-| `defenseMultiplier` | `float` | `private` | |
-| `healthMultiplier` | `float` | `private` | |
-| `name` | `string` | `protected` | |
-| `tool` | `Tool` | `protected` | |
-| `tools` | `vector<Tool>` | `protected` | |
+| `id` | `int` | `private` | | Variable identificativa para cada dios. |
+| `health` | `int` | `private` | | Vida del dios. |
+| `initialhealth` | `int` | `private` | | Vida inicial del dios. |
+| `damage` | `int` | `private` | | Daño del dios. |
+| `defense` | `int` | `private` | | Defensa del dios. |
+| `attackMultiplier` | `float` | `private` | | Multiplicador de ataque del dios. |
+| `defenseMultiplier` | `float` | `private` | | Multiplicador de defensa del dios. |
+| `healthMultiplier` | `float` | `private` | | Multiplicador de vida del dios. |
+| `name` | `string` | `protected` | | Nombre del dios. |
+| `tool` | `Tool` | `protected` | | Herramienta que actual que tiene el dios. |
+| `tools` | `vector<Tool>` | `protected` | | Herramientas que lleva el dios. |
 
 #### Funciones
 
@@ -145,6 +145,7 @@ Proyecto de juego battle royale en C++ para la consola de Windows
 
 ##### 🔹 `void showInfo() const`
 **Descripción:**
+Muestra diferentes estadísticas del dios. Como la vida, daño, defensa, vida y herramienta equipada.
 
 **Entradas:** Ninguna.
 
@@ -152,6 +153,7 @@ Proyecto de juego battle royale en C++ para la consola de Windows
 
 ##### 🔹 `void resetStats()`
 **Descripción:**
+Función que resetea la vida de dios a su valor original.
 
 **Entradas:** Ninguna.
 
@@ -159,6 +161,7 @@ Proyecto de juego battle royale en C++ para la consola de Windows
 
 ##### 🔹 `int getId()`
 **Descripción:**
+Función que devuelve el id del dios.
 
 **Entradas:** Ninguna.
 
@@ -166,6 +169,7 @@ Proyecto de juego battle royale en C++ para la consola de Windows
 
 ##### 🔹 `string getName()`
 **Descripción:**
+Función que devuelve el nombre del dios.
 
 **Entradas:** Ninguna.
 
@@ -173,6 +177,7 @@ Proyecto de juego battle royale en C++ para la consola de Windows
 
 ##### 🔹 `int getHealth()`
 **Descripción:**
+Función que devuelve la vida del dios.
 
 **Entradas:** Ninguna.
 
@@ -180,6 +185,7 @@ Proyecto de juego battle royale en C++ para la consola de Windows
 
 ##### 🔹 `int getNumberOfTools()`
 **Descripción:**
+Función que devuelve la cantidad de herramientas que tiene el dios.
 
 **Entradas:** Ninguna.
 
@@ -187,6 +193,7 @@ Proyecto de juego battle royale en C++ para la consola de Windows
 
 ##### 🔹 `vector<string> getToolNames()`
 **Descripción:**
+Función que devuelve el nombre de las herramientas.
 
 **Entradas:** Ninguna.
 
