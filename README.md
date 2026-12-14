@@ -80,6 +80,7 @@ Clase que actúa como player y como enemigo, guardando estadísticas, multiplica
 
 ##### 🔹 `God(string name, int id, int damage, int defense, int health, float attackMultiplier, float defenseMultiplier, float healthMultiplier, Tool tool)`
 **Descripción:**
+Constructor que recibe todos los datos del dios y los guarda en sus atributos, tool se inicializa en la lista de inicialización ya que solo tiene un constructor con parámetros. La vida se guarda usando el multiplicador de vida y ese valor se copia en initialhealth para que se pueda restaurar en la función resetStats.
 
 ##### 🔹 `void receiveDamage(int damagereceived)`
 **Descripción:**
@@ -127,7 +128,7 @@ Función que recibe la herramienta por referencia constante, así que no se copi
 
 ##### 🔹 `void pickUpTool(const Tool& tool)`
 **Descripción:**
-Función que recoge la herramienta por referencia constante, que no copia al pasarla  ni puede modificar la original, comprueba mediante una función si el Dios ya tiene esa tool que va a coger, si es así, se la guarda en el inventario.
+Función que recoge la herramienta por referencia constante, que no copia al pasarla  ni puede modificar la original, comprueba mediante una función si el Dios ya tiene esa tool que va a coger, si es así, la guarda si no la tiene.
 
 **Entradas:**
 
@@ -151,7 +152,7 @@ Función que se encarga de intercambiar la herramienta con la que tiene el dios 
 
 ##### 🔹 `void showInfo() const`
 **Descripción:**
-Muestra diferentes estadísticas del dios. Como la vida, daño, defensa, vida y herramienta equipada.
+Muestra diferentes estadísticas del dios. Como la vida, daño, defensa y herramienta equipada.
 
 **Entradas:** Ninguna.
 
@@ -187,7 +188,9 @@ Función que devuelve la vida del dios.
 
 **Entradas:** Ninguna.
 
-#### 🔹 `bool hasTool(const Tool& tool)`
+**Salida:** `int`
+
+##### 🔹 `bool hasTool(const Tool& tool)`
 **Descripción:**
 Función que devuelve un booleano, comprueba que la herramienta ha cogido el dios, mediante el id de la herramienta se comprueba mediante la actual equipada y el inventario si ya la tiene. Devolviendo true si la tiene y false si no la tiene.
 
@@ -199,7 +202,6 @@ Función que devuelve un booleano, comprueba que la herramienta ha cogido el dio
 
 **Salida:** `bool`
 
-**Salida:** `int`
 
 ##### 🔹 `int getNumberOfTools()`
 **Descripción:**
