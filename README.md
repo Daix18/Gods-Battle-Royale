@@ -13,6 +13,7 @@ Proyecto de juego battle royale en C++ para la consola de Windows
   - [DefensivePassive](#defensivepassive)
   - [InvisiblePassive](#invisiblepassive)
   - [Game](#game)
+  - [Window](#window)
 - [Library (estructuras de datos y funciones auxiliares)](#library-estructuras-de-datos-y-funciones-auxiliares)
 - [Programa principal](#programa-principal)
 
@@ -47,6 +48,9 @@ Proyecto de juego battle royale en C++ para la consola de Windows
 | `DefensivePassive.h` / `DefensivePassive.cpp` | |
 | `InvisiblePassive.h` / `InvisiblePassive.cpp` | |
 | `Game.h` / `Game.cpp` | |
+| `Window.h` / `Window.cpp` | |
+| `GodArt.h` | |
+| `ToolArt.h` | |
 | `Library.h` / `Library.cpp` | |
 | `Gods_BattleRoyale.cpp` | |
 
@@ -448,6 +452,229 @@ Proceso de elección de una de las herramientas del inventario de un personaje. 
 |-----------|------|-------------|
 | `player` | `God*` | Puntero al personaje. |
 | `isPlayer` | `bool` | Indica si el personaje es un jugador o un NPC. |
+
+---
+
+### Window
+**Descripción:**
+Se encarga de toda la interfaz del juego en la consola, dibujando las pantallas con arte ASCII y leyendo la opción que elige el jugador. No modifica nada del juego, solo recibe los datos, los muestra y devuelve la elección.
+Cada pantalla se construye primero en memoria como una lista de filas de texto y después se imprime entera en la consola.
+
+#### Estructuras
+
+##### `GodName`
+**Descripción:**
+Enumeración con los diez dioses en el mismo orden que sus identificadores, empezando en 0. Se usa como posición para buscar su nombre y su arte.
+
+##### `CombatState`
+**Descripción:**
+Es la estructura que recoge la información necesaria para dibujar el combate: el dios del jugador, el dios enemigo, la vida actual y la vida máxima de cada uno.
+
+#### Atributos
+
+| Nombre | Tipo | Acceso | Descripción |
+|--------|------|--------|-------------|
+| `width` | `int` | `private` | Número de columnas de la pantalla. |
+| `height` | `int` | `private` | Número de filas de la pantalla. |
+| `screen` | `vector<string>` | `private` | Contenido de la pantalla, con una cadena de texto por cada fila. |
+| `lastState` | `CombatState` | `private` | Último combate dibujado, para mostrarlo de nuevo al elegir herramienta. |
+
+#### Funciones
+
+##### 🔹 `Window()` (`public`)
+**Descripción:**
+Constructor de la clase. Guarda el tamaño de la pantalla, ajusta el tamaño de la consola y deja la pantalla en blanco.
+
+##### 🔹 `void clear()` (`private`)
+**Descripción:**
+Deja la pantalla en blanco, rellenando todas las filas con espacios.
+
+##### 🔹 `void show()` (`private`)
+**Descripción:**
+Limpia la consola e imprime la pantalla fila a fila.
+
+##### 🔹 `void put(int x, int y, const string& text)` (`private`)
+**Descripción:**
+Escribe un texto en la posición indicada de la pantalla. Lo que queda fuera de los límites no se escribe. El resto de funciones de dibujo se apoyan en esta.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `x` | `int` | Columna donde empieza el texto. |
+| `y` | `int` | Fila donde se escribe. |
+| `text` | `const string&` | Texto que se escribe. |
+
+##### 🔹 `void putCentered(int y, const string& text)` (`private`)
+**Descripción:**
+Escribe un texto centrado en la fila indicada.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `y` | `int` | Fila donde se escribe. |
+| `text` | `const string&` | Texto que se escribe. |
+
+##### 🔹 `void drawBox(int x, int y, int w, int h)` (`private`)
+**Descripción:**
+Dibuja un recuadro, usado para el marco de la ventana, el cuadro de diálogo y las barras de vida.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `x` | `int` | Columna de la esquina superior izquierda. |
+| `y` | `int` | Fila de la esquina superior izquierda. |
+| `w` | `int` | Ancho del recuadro. |
+| `h` | `int` | Alto del recuadro. |
+
+##### 🔹 `void drawArt(int centerX, int baseY, const vector<string>& art)` (`private`)
+**Descripción:**
+Dibuja un arte ASCII centrado en una columna y apoyado en una fila. Los espacios no se dibujan, por lo que no tapan lo que hay detrás.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `centerX` | `int` | Columna donde queda el centro del dibujo. |
+| `baseY` | `int` | Fila donde queda la parte de abajo del dibujo. |
+| `art` | `const vector<string>&` | Filas de texto que forman el dibujo. |
+
+##### 🔹 `void drawHealth(int x, int y, const string& name, int health, int maxHealth)` (`private`)
+**Descripción:**
+Dibuja el recuadro de vida de un dios, con su nombre, una barra proporcional a la vida que le queda y el valor numérico.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `x` | `int` | Columna del recuadro. |
+| `y` | `int` | Fila del recuadro. |
+| `name` | `const string&` | Nombre del dios. |
+| `health` | `int` | Vida actual. |
+| `maxHealth` | `int` | Vida máxima. |
+
+##### 🔹 `void drawCombat(const CombatState& state, const string& text, const vector<string>& options)` (`private`)
+**Descripción:**
+Dibuja la escena del combate: el enemigo de frente arriba, el jugador de espaldas abajo, las dos barras de vida y el cuadro de diálogo. Si hay opciones, el cuadro se divide para mostrarlas numeradas.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `state` | `const CombatState&` | Datos del combate. |
+| `text` | `const string&` | Texto del cuadro de diálogo. |
+| `options` | `const vector<string>&` | Opciones que se muestran, puede estar vacía. |
+
+##### 🔹 `void waitKey()` (`private`)
+**Descripción:**
+Espera a que el jugador pulse cualquier tecla.
+
+##### 🔹 `int readOption(int total)` (`private`)
+**Descripción:**
+Pide un número entre 1 y el total de opciones, repitiendo la pregunta si no es válido. Devuelve la posición elegida, empezando en 0.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `total` | `int` | Número de opciones disponibles. |
+
+##### 🔹 `int chooseWithPreview(const string& title, const string& hint, const vector<string>& names, const vector<string>& subtitles, const vector<vector<string>>& arts)` (`private`)
+**Descripción:**
+Muestra una lista y, al elegir un elemento, enseña su dibujo con la opción de confirmar o volver a la lista. Se usa para elegir el dios y la herramienta. Devuelve la posición elegida.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `title` | `const string&` | Título de la pantalla. |
+| `hint` | `const string&` | Indicación que se muestra abajo. |
+| `names` | `const vector<string>&` | Nombres de los elementos. |
+| `subtitles` | `const vector<string>&` | Subtítulo de cada elemento. |
+| `arts` | `const vector<vector<string>>&` | Dibujo de cada elemento. |
+
+##### 🔹 `void showTitle()` (`public`)
+**Descripción:**
+Muestra la portada del juego hasta que se pulsa una tecla.
+
+##### 🔹 `void showMessage(const string& text)` (`public`)
+**Descripción:**
+Muestra un mensaje en el centro de la pantalla y espera una tecla.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `text` | `const string&` | Mensaje que se muestra. |
+
+##### 🔹 `int chooseFromList(const string& title, const string& hint, const vector<string>& options)` (`public`)
+**Descripción:**
+Muestra una lista numerada y devuelve la posición elegida. Si la lista está vacía devuelve -1.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `title` | `const string&` | Título de la pantalla. |
+| `hint` | `const string&` | Indicación que se muestra abajo. |
+| `options` | `const vector<string>&` | Opciones de la lista. |
+
+##### 🔹 `int chooseGod(int total = NUM_GODS)` (`public`)
+**Descripción:**
+Muestra los primeros dioses hasta el total indicado, con vista previa de cada uno. Devuelve la posición del dios elegido.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `total` | `int` | Número de dioses que se pueden elegir. |
+
+##### 🔹 `int chooseTool(const vector<string>& names, const vector<string>& descriptions)` (`public`)
+**Descripción:**
+Pantalla para elegir la herramienta inicial, con vista previa y la descripción de su pasiva. Admite hasta tres herramientas. Devuelve la posición elegida, o -1 si la lista no es válida.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `names` | `const vector<string>&` | Nombres de las herramientas. |
+| `descriptions` | `const vector<string>&` | Descripción de la pasiva de cada herramienta. |
+
+##### 🔹 `int chooseCombatTool(const vector<string>& names, const vector<string>& descriptions)` (`public`)
+**Descripción:**
+Muestra en el cuadro de diálogo del combate las herramientas del inventario con su pasiva. Devuelve la posición elegida, o -1 si la lista está vacía.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `names` | `const vector<string>&` | Nombres de las herramientas. |
+| `descriptions` | `const vector<string>&` | Descripción de la pasiva de cada herramienta. |
+
+##### 🔹 `void showCombat(const CombatState& state, const string& text)` (`public`)
+**Descripción:**
+Muestra el combate con un texto y espera una tecla.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `state` | `const CombatState&` | Datos del combate. |
+| `text` | `const string&` | Texto del cuadro de diálogo. |
+
+##### 🔹 `int chooseAction(const CombatState& state, const string& text, const vector<string>& options)` (`public`)
+**Descripción:**
+Muestra el combate con las opciones numeradas, hasta un máximo de seis. Devuelve la posición elegida, o -1 si no hay opciones.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `state` | `const CombatState&` | Datos del combate. |
+| `text` | `const string&` | Texto del cuadro de diálogo. |
+| `options` | `const vector<string>&` | Opciones disponibles. |
 
 ---
 
