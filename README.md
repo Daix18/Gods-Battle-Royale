@@ -54,7 +54,7 @@ El juego se compila desde el archivo `Gods_BattleRoyale.cpp`, el ejecutable resu
 ## Estructura del proyecto
 
 | Archivos |
-|------|----------|
+|------|
 | `God.h` / `God.cpp` | 
 | `Tool.h` / `Tool.cpp` | 
 | `PassiveEffects.h` / `PassiveEffects.cpp` | 
