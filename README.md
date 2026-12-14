@@ -1,5 +1,5 @@
 # Gods-Battle-Royale
-Proyecto de juego battle royale en C++ para la consola de Windows
+Proyecto de juego battle royale en C++
 
 ## Índice
 - [Introducción](#introducción)
@@ -13,7 +13,6 @@ Proyecto de juego battle royale en C++ para la consola de Windows
   - [DefensivePassive](#defensivepassive)
   - [InvisiblePassive](#invisiblepassive)
   - [Game](#game)
-  - [Window](#window)
 - [Library (estructuras de datos y funciones auxiliares)](#library-estructuras-de-datos-y-funciones-auxiliares)
 - [Programa principal](#programa-principal)
 
@@ -21,38 +20,50 @@ Proyecto de juego battle royale en C++ para la consola de Windows
 
 ## Introducción
 
-### Idea principal
-<!-- Explicar la idea principal del proyecto. -->
+God Battle Royale es un juego por consola de combates por turno con temática de dioses de distintas mitologías. Hay 10 dioses diferentes jugables, cada uno con sus propias estadísticas, y se pueden elegir distintas herramientas para los combates.
+El objetivo del juego es ser el último dios en pie, convirtiéndote en el dios más poderoso de todos.
+<p align="center">
+  <img src="images/zeus.png" alt="Pantalla de selección de dios: Zeus, dios del rayo" width="25%">
+  <img src="images/tridente.png" alt="Pantalla de selección de herramienta: Tridente Divino, +20 de defensa en el próximo turno" width="25%">
+</p>
+<p align="center"><em>Selección de dios y de herramienta</em></p>
+
+<p align="center">
+  <img src="images/combate_1.png" alt="Combate Zeus contra Hades: elección de piedra, papel o tijeras" width="25%">
+  <img src="images/combate_2.png" alt="Resultado de la ronda: Zeus elige Piedra, Hades elige Papel y Zeus pierde vida" width="25%">
+</p>
+<p align="center"><em>Combate entre Zeus y Hades: elección de acción y resultado de la ronda</em></p>
 
 ### Reglas del juego
-<!-- Explicar cómo funcionan una partida y una ronda. -->
+- Cada dios tiene 2 vidas al empezar el juego. Las vidas se pierden al perder un combate. La segunda derrota elimina al dios del juego.
+- Cada dios tiene unas estadísticas base de ataque, defensa y vida, que se pueden modificar con herramientas y efectos pasivos.
+- Cada dios empieza con una sola herramienta al princpio del juego.
+- A medida que los dioses ganan combates, reciben nuevas herramientas.
 
 ### Sistema de combate
-<!-- Explicar cómo interactúan el ataque, la defensa, las herramientas y las pasivas. -->
+Cada combate se juega al estilo piedra-papel-tijeras, donde cada dios elige una de las tres posibles acciones. El ganador del piedra-papel-tijeras ataca al perdedor, mientras que ambos dioses reciben daño en caso de empate.
+Los combates se juegan por turnos, y cada dios puede elegir una herramienta de su inventario antes de cada turno, que modifica sus estadísticas para ese turno. El combate acaba cuando uno de los dioses muere, y el ganador recibe una nueva herramienta.
 
 ---
 
 ## Cómo compilar y ejecutar
-<!-- Requisitos, cómo abrir la solución y cómo ejecutar el juego. -->
+El juego se compila desde el archivo `Gods_BattleRoyale.cpp`, el ejecutable resultante es el juego listo para jugar.
 
 ---
 
 ## Estructura del proyecto
 
-| Archivo | Contenido |
+| Archivos |
 |------|----------|
-| `God.h` / `God.cpp` | |
-| `Tool.h` / `Tool.cpp` | |
-| `PassiveEffects.h` / `PassiveEffects.cpp` | |
-| `AttackPassive.h` / `AttackPassive.cpp` | |
-| `DefensivePassive.h` / `DefensivePassive.cpp` | |
-| `InvisiblePassive.h` / `InvisiblePassive.cpp` | |
-| `Game.h` / `Game.cpp` | |
-| `Window.h` / `Window.cpp` | |
-| `GodArt.h` | |
-| `ToolArt.h` | |
-| `Library.h` / `Library.cpp` | |
-| `Gods_BattleRoyale.cpp` | |
+| `God.h` / `God.cpp` | 
+| `Tool.h` / `Tool.cpp` | 
+| `PassiveEffects.h` / `PassiveEffects.cpp` | 
+| `AttackPassive.h` / `AttackPassive.cpp` | 
+| `DefensivePassive.h` / `DefensivePassive.cpp` | 
+| `InvisiblePassive.h` / `InvisiblePassive.cpp` | 
+| `Game.h` / `Game.cpp` | 
+| `Library.h` / `Library.cpp` | 
+| `Gods_BattleRoyale.cpp` | 
 
 ---
 
@@ -68,17 +79,17 @@ Clase que actúa como player y como enemigo, guardando estadísticas, multiplica
 
 | Nombre | Tipo | Acceso | Descripción |
 |--------|------|--------|-------------|
-| `id` | `int` | `private` | | Variable identificativa para cada dios. |
-| `health` | `int` | `private` | | Vida del dios. |
-| `initialhealth` | `int` | `private` | | Vida inicial del dios. |
-| `damage` | `int` | `private` | | Daño del dios. |
-| `defense` | `int` | `private` | | Defensa del dios. |
-| `attackMultiplier` | `float` | `private` | | Multiplicador de ataque del dios. |
-| `defenseMultiplier` | `float` | `private` | | Multiplicador de defensa del dios. |
-| `healthMultiplier` | `float` | `private` | | Multiplicador de vida del dios. |
-| `name` | `string` | `protected` | | Nombre del dios. |
-| `tool` | `Tool` | `protected` | | Herramienta que actual que tiene el dios. |
-| `tools` | `vector<Tool>` | `protected` | | Herramientas que lleva el dios. |
+| `id` | `int` | `private` | Variable identificativa para cada dios. |
+| `health` | `int` | `private` | Vida del dios. |
+| `initialhealth` | `int` | `private` | Vida inicial del dios. |
+| `damage` | `int` | `private` | Daño del dios. |
+| `defense` | `int` | `private` | Defensa del dios. |
+| `attackMultiplier` | `float` | `private` | Multiplicador de ataque del dios. |
+| `defenseMultiplier` | `float` | `private` | Multiplicador de defensa del dios. |
+| `healthMultiplier` | `float` | `private` | Multiplicador de vida del dios. |
+| `name` | `string` | `protected` | Nombre del dios. |
+| `tool` | `Tool` | `protected` | Herramienta que actual que tiene el dios. |
+| `tools` | `vector<Tool>` | `protected` | Herramientas que lleva el dios. |
 
 #### Funciones
 
@@ -248,6 +259,7 @@ Constructor de la clase.
 ##### 🔹 `int getId()`
 **Descripción:**
 Devuelve la variable id del objeto.
+
 ---
 
 ### PassiveEffects

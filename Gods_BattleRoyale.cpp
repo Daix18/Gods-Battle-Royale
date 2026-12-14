@@ -141,8 +141,8 @@ int main()
 	};
 
 	vector<ToolData> toolData = {
-		{ 1, "Bomba de humo", 1, 10, 10 },
-		{ 2, "Escudo Divino", 2, 20, 0 },
+		{ 1, "Martillo Divino", 1, 10, 10 },
+		{ 2, "Tridente Divino", 2, 20, 0 },
 		{ 3, "Espada Divina", 3, 0, 30 }
 	};
 
