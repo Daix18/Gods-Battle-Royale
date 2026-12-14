@@ -83,17 +83,19 @@ Clase que actúa como player y como enemigo, guardando estadísticas, multiplica
 
 ##### 🔹 `void receiveDamage(int damagereceived)`
 **Descripción:**
+Función que se encarga de recibir el daño de otros dioses, teniendo en cuenta la defensa de las propiedades del dios, pasivas y herramientas. Asegurándose de no recibir un daño negativo.
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `damagereceived` | `int` | |
+| `damagereceived` | `int` | | daño recibido de otros dioses |
 
 **Salida:** `void`
 
 ##### 🔹 `bool isAlive() const`
 **Descripción:**
+Función que comprueba si el dios esta vivo, es constante ya que no se modifica ningún valor, devolviendo solamente si es verdadero o falso.
 
 **Entradas:** Ninguna.
 
@@ -101,45 +103,49 @@ Clase que actúa como player y como enemigo, guardando estadísticas, multiplica
 
 ##### 🔹 `void attack(God& objective)`
 **Descripción:**
+Función que se encarga de los dioses ataquen a otro dios, teniendo en cuenta el daño de las propiedades del dios, pasivas y herramientas. Usando el valor de referencia de dios, llamando a la función de receiveDamage, donde le pasamos el daño calculado.
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `objective` | `God&` | |
+| `objective` | `God&` | | Referencia al dios objetivo, donde no se copia nada, así lo que se haga con objective, afecta al dios orignal. |
 
 **Salida:** `void`
 
 ##### 🔹 `void setTool(const Tool& tool)`
 **Descripción:**
+Función que recibe la herramienta por referencia constante, así que no se copia al pasarla ni se puede modificar la original. Después se guarda una copia como herramienta equipada del dios
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `tool` | `const Tool&` | |
+| `tool` | `const Tool&` | | herramienta que es constante, es la herramienta que se le añade al dios |
 
 **Salida:** `void`
 
 ##### 🔹 `void pickUpTool(const Tool& tool)`
 **Descripción:**
+Función que recoge la herramienta por referencia constante, que no copia al pasarla  ni puede modificar la original, comprueba mediante una función si el Dios ya tiene esa tool que va a coger, si es así, se la guarda en el inventario.
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `tool` | `const Tool&` |  |
+| `tool` | `const Tool&` |  | herramienta que es constante, es la herramienta que se va a guardar en el inventario |
 
 **Salida:** `void`
 
 ##### 🔹 `void swapTool(int numTool)`
 **Descripción:**
+Función que se encarga de intercambiar la herramienta con la que tiene el dios equipada, comprobando que la posición sea válida y menor que el tamaño del inventario de las herramientas. Si es correcto, se intercambia la herramienta usando una variable temporal.
 
 **Entradas:**
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `numTool` | `int` | |
+| `numTool` | `int` | | posición del inventario que el jugador elige, siendo 0 la primera, 1 la segunda. Así hasta el final del inventario |
 
 **Salida:** `void`
 
@@ -180,6 +186,18 @@ Función que devuelve el nombre del dios.
 Función que devuelve la vida del dios.
 
 **Entradas:** Ninguna.
+
+#### 🔹 `bool hasTool(const Tool& tool)`
+**Descripción:**
+Función que devuelve un booleano, comprueba que la herramienta ha cogido el dios, mediante el id de la herramienta se comprueba mediante la actual equipada y el inventario si ya la tiene. Devolviendo true si la tiene y false si no la tiene.
+
+**Entradas:**
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `tool` | `const Tool&` |  | herramienta que es constante, es la herramienta que comprueba con la herramienta que tiene el dios si tiene el mismo id  |
+
+**Salida:** `bool`
 
 **Salida:** `int`
 
