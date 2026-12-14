@@ -164,7 +164,10 @@ God* Game::simRound(God* god1, God* god2)
 		chooseTool(god2, false);
 		action1 = rand() % 3 + 1;
 		action2 = rand() % 3 + 1;
-		resolveRPS(god1, god2, compareRPS(action1, action2));
+		if (!god1->getEquippedTool().e->skipsRound() && !god2->getEquippedTool().e->skipsRound())
+		{
+			resolveRPS(god1, god2, compareRPS(action1, action2));
+		}
 	}
 	
 	if (god1->isAlive())
