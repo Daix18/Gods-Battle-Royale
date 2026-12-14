@@ -89,7 +89,7 @@ Función que se encarga de recibir el daño de otros dioses, teniendo en cuenta 
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `damagereceived` | `int` | | daño recibido de otros dioses |
+| `damagereceived` | `int` | Daño recibido de otros dioses. |
 
 **Salida:** `void`
 
@@ -109,7 +109,7 @@ Función que se encarga de los dioses ataquen a otro dios, teniendo en cuenta el
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `objective` | `God&` | | Referencia al dios objetivo, donde no se copia nada, así lo que se haga con objective, afecta al dios orignal. |
+| `objective` | `God&` | Referencia al dios objetivo, donde no se copia nada, así lo que se haga con objective, afecta al dios orignal. |
 
 **Salida:** `void`
 
@@ -121,7 +121,7 @@ Función que recibe la herramienta por referencia constante, así que no se copi
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `tool` | `const Tool&` | | herramienta que es constante, es la herramienta que se le añade al dios |
+| `tool` | `const Tool&` | Herramienta que es constante, es la herramienta que se le añade al dios. |
 
 **Salida:** `void`
 
@@ -133,7 +133,7 @@ Función que recoge la herramienta por referencia constante, que no copia al pas
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `tool` | `const Tool&` |  | herramienta que es constante, es la herramienta que se va a guardar en el inventario |
+| `tool` | `const Tool&` | Herramienta que es constante, es la herramienta que se va a guardar en el inventario. |
 
 **Salida:** `void`
 
@@ -145,7 +145,7 @@ Función que se encarga de intercambiar la herramienta con la que tiene el dios 
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `numTool` | `int` | | posición del inventario que el jugador elige, siendo 0 la primera, 1 la segunda. Así hasta el final del inventario |
+| `numTool` | `int` | Posición del inventario que el jugador elige, siendo 0 la primera, 1 la segunda. Así hasta el final del inventario. |
 
 **Salida:** `void`
 
@@ -195,7 +195,7 @@ Función que devuelve un booleano, comprueba que la herramienta ha cogido el dio
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `tool` | `const Tool&` |  | herramienta que es constante, es la herramienta que comprueba con la herramienta que tiene el dios si tiene el mismo id  |
+| `tool` | `const Tool&` | Herramienta que es constante, es la herramienta que comprueba con la herramienta que tiene el dios si tiene el mismo id  |
 
 **Salida:** `bool`
 
